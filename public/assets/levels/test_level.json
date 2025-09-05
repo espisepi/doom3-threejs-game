@@ -119,6 +119,260 @@
         "isDestructible": true,
         "health": 100
       }
+    },
+    {
+      "type": "enemy",
+      "id": "enemy_3",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": -7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "enemyType": "imp",
+        "health": 75,
+        "damage": 15,
+        "speed": 2.5,
+        "patrolPoints": [
+          {
+            "x": 0,
+            "y": 1,
+            "z": -7
+          },
+          {
+            "x": 3,
+            "y": 1,
+            "z": -7
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "z": -4
+          },
+          {
+            "x": -3,
+            "y": 1,
+            "z": -7
+          }
+        ]
+      }
+    },
+    {
+      "type": "enemy",
+      "id": "enemy_4",
+      "position": {
+        "x": 7,
+        "y": 1,
+        "z": 7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "enemyType": "demon",
+        "health": 100,
+        "damage": 25,
+        "speed": 3.0,
+        "patrolPoints": [
+          {
+            "x": 7,
+            "y": 1,
+            "z": 7
+          },
+          {
+            "x": 7,
+            "y": 1,
+            "z": 4
+          },
+          {
+            "x": 4,
+            "y": 1,
+            "z": 7
+          }
+        ]
+      }
+    },
+    {
+      "type": "enemy",
+      "id": "enemy_5",
+      "position": {
+        "x": -7,
+        "y": 1,
+        "z": -7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "enemyType": "zombie",
+        "health": 50,
+        "damage": 10,
+        "speed": 2.0,
+        "patrolPoints": [
+          {
+            "x": -7,
+            "y": 1,
+            "z": -7
+          },
+          {
+            "x": -4,
+            "y": 1,
+            "z": -7
+          },
+          {
+            "x": -7,
+            "y": 1,
+            "z": -4
+          }
+        ]
+      }
+    },
+    {
+      "type": "weapon",
+      "id": "pistol_pickup",
+      "position": {
+        "x": 3,
+        "y": 1,
+        "z": 3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "weaponType": "pistol",
+        "ammo": 50,
+        "respawnTime": 30,
+        "isPickupable": true
+      }
+    },
+    {
+      "type": "weapon",
+      "id": "shotgun_pickup",
+      "position": {
+        "x": -3,
+        "y": 1,
+        "z": 3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "weaponType": "shotgun",
+        "ammo": 20,
+        "respawnTime": 30,
+        "isPickupable": true
+      }
+    },
+    {
+      "type": "weapon",
+      "id": "machinegun_pickup",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": -3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "weaponType": "machinegun",
+        "ammo": 200,
+        "respawnTime": 30,
+        "isPickupable": true
+      }
+    },
+    {
+      "type": "ammo",
+      "id": "pistol_ammo_1",
+      "position": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "ammoType": "pistol_ammo",
+        "amount": 20,
+        "respawnTime": 60,
+        "isPickupable": true
+      }
+    },
+    {
+      "type": "ammo",
+      "id": "shotgun_ammo_1",
+      "position": {
+        "x": -1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "ammoType": "shotgun_ammo",
+        "amount": 8,
+        "respawnTime": 60,
+        "isPickupable": true
+      }
+    },
+    {
+      "type": "health",
+      "id": "health_pack_1",
+      "position": {
+        "x": 2,
+        "y": 1,
+        "z": -2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "healthAmount": 25,
+        "respawnTime": 120,
+        "isPickupable": true
+      }
+    },
+    {
+      "type": "armor",
+      "id": "armor_pack_1",
+      "position": {
+        "x": -2,
+        "y": 1,
+        "z": -2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "data": {
+        "armorAmount": 50,
+        "respawnTime": 120,
+        "isPickupable": true
+      }
     }
   ],
   "geometry": [

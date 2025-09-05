@@ -139,7 +139,7 @@ export class GameEngine {
         }
 
         // Always render (even when paused)
-        this.render();
+        this.render(deltaTime);
 
         // Continue the loop
         requestAnimationFrame(() => this.gameLoop());
@@ -183,11 +183,11 @@ export class GameEngine {
     /**
      * Render the current frame
      */
-    private render(): void {
+    private render(deltaTime: number): void {
         const renderStart = performance.now();
 
         // Render the scene
-        this.renderer.render();
+        this.renderer.render(deltaTime);
 
         this.performanceStats.renderTime = performance.now() - renderStart;
     }

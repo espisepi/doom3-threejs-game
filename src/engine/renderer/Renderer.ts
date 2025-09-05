@@ -3,6 +3,7 @@ import { Camera } from './Camera';
 import { LightingSystem } from './LightingSystem';
 import { PostProcessing } from './PostProcessing';
 import { ShadowSystem } from './ShadowSystem';
+import { SimpleMovement } from '../../systems/SimpleMovement';
 
 /**
  * Main renderer class following Doom 3's rendering architecture
@@ -15,6 +16,7 @@ export class Renderer {
     private lighting: LightingSystem;
     private shadows: ShadowSystem;
     private postProcessing: PostProcessing;
+    private movement: SimpleMovement;
 
     // Rendering settings
     private renderSettings = {
@@ -45,6 +47,7 @@ export class Renderer {
         this.lighting = new LightingSystem();
         this.shadows = new ShadowSystem();
         this.postProcessing = new PostProcessing();
+        this.movement = new SimpleMovement(this.camera.getCamera());
     }
 
     /**
@@ -160,13 +163,171 @@ export class Renderer {
         ground.receiveShadow = true;
 
         this.scene.add(ground);
+
+        // Load entities from JSON
+        this.loadEntitiesFromJSON();
+    }
+
+    /**
+     * Load entities from the level JSON file
+     */
+    private async loadEntitiesFromJSON(): Promise<void> {
+        try {
+            const response = await fetch('/assets/levels/test_level.json');
+            const levelData = await response.json();
+            
+            // Create enemies
+            levelData.entities.forEach((entity: any) => {
+                if (entity.type === 'enemy') {
+                    this.createEnemy(entity);
+                } else if (entity.type === 'weapon') {
+                    this.createWeaponPickup(entity);
+                } else if (entity.type === 'ammo') {
+                    this.createAmmoPickup(entity);
+                } else if (entity.type === 'health') {
+                    this.createHealthPickup(entity);
+                } else if (entity.type === 'armor') {
+                    this.createArmorPickup(entity);
+                }
+            });
+        } catch (error) {
+            console.error('Failed to load entities:', error);
+        }
+    }
+
+    /**
+     * Create an enemy entity
+     */
+    private createEnemy(entity: any): void {
+        const geometry = new THREE.CapsuleGeometry(0.4, 1.6, 4, 8);
+        let material: THREE.MeshLambertMaterial;
+        
+        // Different colors for different enemy types
+        switch (entity.data?.enemyType) {
+            case 'imp':
+                material = new THREE.MeshLambertMaterial({ color: 0xff6600 });
+                break;
+            case 'demon':
+                material = new THREE.MeshLambertMaterial({ color: 0x990000 });
+                break;
+            case 'zombie':
+            default:
+                material = new THREE.MeshLambertMaterial({ color: 0xff4444 });
+                break;
+        }
+        
+        const enemy = new THREE.Mesh(geometry, material);
+        enemy.position.set(entity.position.x, entity.position.y, entity.position.z);
+        enemy.castShadow = true;
+        enemy.userData = { 
+            type: 'enemy', 
+            id: entity.id, 
+            data: entity.data 
+        };
+        
+        this.scene.add(enemy);
+    }
+
+    /**
+     * Create a weapon pickup
+     */
+    private createWeaponPickup(entity: any): void {
+        const geometry = new THREE.BoxGeometry(0.5, 0.5, 0.1);
+        let material: THREE.MeshLambertMaterial;
+        
+        // Different colors for different weapons
+        switch (entity.data?.weaponType) {
+            case 'pistol':
+                material = new THREE.MeshLambertMaterial({ color: 0x666666 });
+                break;
+            case 'shotgun':
+                material = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
+                break;
+            case 'machinegun':
+                material = new THREE.MeshLambertMaterial({ color: 0x2F4F4F });
+                break;
+            default:
+                material = new THREE.MeshLambertMaterial({ color: 0x444444 });
+                break;
+        }
+        
+        const weapon = new THREE.Mesh(geometry, material);
+        weapon.position.set(entity.position.x, entity.position.y, entity.position.z);
+        weapon.castShadow = true;
+        weapon.userData = { 
+            type: 'weapon', 
+            id: entity.id, 
+            data: entity.data 
+        };
+        
+        this.scene.add(weapon);
+    }
+
+    /**
+     * Create an ammo pickup
+     */
+    private createAmmoPickup(entity: any): void {
+        const geometry = new THREE.CylinderGeometry(0.2, 0.2, 0.3, 8);
+        const material = new THREE.MeshLambertMaterial({ color: 0xffd700 });
+        
+        const ammo = new THREE.Mesh(geometry, material);
+        ammo.position.set(entity.position.x, entity.position.y, entity.position.z);
+        ammo.castShadow = true;
+        ammo.userData = { 
+            type: 'ammo', 
+            id: entity.id, 
+            data: entity.data 
+        };
+        
+        this.scene.add(ammo);
+    }
+
+    /**
+     * Create a health pickup
+     */
+    private createHealthPickup(entity: any): void {
+        const geometry = new THREE.SphereGeometry(0.3, 8, 6);
+        const material = new THREE.MeshLambertMaterial({ color: 0x00ff00 });
+        
+        const health = new THREE.Mesh(geometry, material);
+        health.position.set(entity.position.x, entity.position.y, entity.position.z);
+        health.castShadow = true;
+        health.userData = { 
+            type: 'health', 
+            id: entity.id, 
+            data: entity.data 
+        };
+        
+        this.scene.add(health);
+    }
+
+    /**
+     * Create an armor pickup
+     */
+    private createArmorPickup(entity: any): void {
+        const geometry = new THREE.SphereGeometry(0.3, 8, 6);
+        const material = new THREE.MeshLambertMaterial({ color: 0x0080ff });
+        
+        const armor = new THREE.Mesh(geometry, material);
+        armor.position.set(entity.position.x, entity.position.y, entity.position.z);
+        armor.castShadow = true;
+        armor.userData = { 
+            type: 'armor', 
+            id: entity.id, 
+            data: entity.data 
+        };
+        
+        this.scene.add(armor);
     }
 
     /**
      * Render the scene
      */
-    public render(): void {
+    public render(deltaTime: number = 0.016): void {
         const startTime = performance.now();
+
+        // Update movement
+        this.movement.update(deltaTime);
 
         // Update camera
         this.camera.update();
