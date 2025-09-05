@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,13 +13,13 @@
             background: #000;
             font-family: 'Courier New', monospace;
         }
-        
+
         #gameContainer {
             width: 100vw;
             height: 100vh;
             position: relative;
         }
-        
+
         #loadingScreen {
             position: absolute;
             top: 0;
@@ -33,29 +34,29 @@
             z-index: 1000;
             color: #ff6b35;
         }
-        
+
         #loadingText {
             font-size: 24px;
             margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
         }
-        
+
         #loadingBar {
             width: 300px;
             height: 20px;
             border: 2px solid #ff6b35;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
             border-radius: 10px;
             overflow: hidden;
         }
-        
+
         #loadingProgress {
             height: 100%;
             background: linear-gradient(90deg, #ff6b35, #ff8c42);
             width: 0%;
             transition: width 0.3s ease;
         }
-        
+
         #crosshair {
             position: absolute;
             top: 50%;
@@ -66,7 +67,7 @@
             pointer-events: none;
             z-index: 100;
         }
-        
+
         #crosshair::before,
         #crosshair::after {
             content: '';
@@ -74,7 +75,7 @@
             background: #ff6b35;
             box-shadow: 0 0 4px rgba(255, 107, 53, 0.8);
         }
-        
+
         #crosshair::before {
             top: 50%;
             left: 0;
@@ -82,7 +83,7 @@
             height: 2px;
             transform: translateY(-50%);
         }
-        
+
         #crosshair::after {
             left: 50%;
             top: 0;
@@ -90,12 +91,13 @@
             width: 2px;
             transform: translateX(-50%);
         }
-        
+
         .hidden {
             display: none !important;
         }
     </style>
 </head>
+
 <body>
     <div id="gameContainer">
         <div id="loadingScreen">
@@ -108,4 +110,5 @@
     </div>
     <script type="module" src="/src/main.ts"></script>
 </body>
+
 </html>

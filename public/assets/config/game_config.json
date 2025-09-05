@@ -12,7 +12,7 @@
       "shadowMapEnabled": true,
       "shadowMapType": "PCFSoftShadowMap",
       "toneMapping": "ACESFilmicToneMapping",
-      "toneMappingExposure": 1.0,
+      "toneMappingExposure": 1.5,
       "outputColorSpace": "SRGBColorSpace"
     },
     "quality": {
@@ -101,12 +101,18 @@
     "hud": {
       "healthBar": {
         "position": "bottom-left",
-        "size": {"width": 200, "height": 20},
+        "size": {
+          "width": 200,
+          "height": 20
+        },
         "color": "#ff4444"
       },
       "armorBar": {
         "position": "bottom-left",
-        "size": {"width": 200, "height": 20},
+        "size": {
+          "width": 200,
+          "height": 20
+        },
         "color": "#4444ff"
       },
       "ammoDisplay": {

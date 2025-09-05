@@ -243,7 +243,7 @@
       "id": "ambient_light",
       "type": "ambient",
       "color": 4210752,
-      "intensity": 1.0
+      "intensity": 0.4
     },
     {
       "id": "directional_light",
@@ -254,7 +254,7 @@
         "z": 5
       },
       "color": 16777215,
-      "intensity": 0.8,
+      "intensity": 1.2,
       "castShadow": true
     },
     {
@@ -266,7 +266,7 @@
         "z": 0
       },
       "color": 16730180,
-      "intensity": 2,
+      "intensity": 3,
       "distance": 10,
       "castShadow": true
     },
@@ -279,7 +279,7 @@
         "z": 0
       },
       "color": 4476159,
-      "intensity": 2,
+      "intensity": 3,
       "distance": 10,
       "castShadow": true
     },
@@ -292,7 +292,7 @@
         "z": 5
       },
       "color": 4531972,
-      "intensity": 2,
+      "intensity": 3,
       "distance": 10,
       "castShadow": true
     },
@@ -305,7 +305,7 @@
         "z": -3
       },
       "color": 16755200,
-      "intensity": 1.5,
+      "intensity": 2.5,
       "distance": 8,
       "castShadow": true,
       "effects": {
@@ -314,6 +314,19 @@
           "maxIntensity": 0.5
         }
       }
+    },
+    {
+      "id": "center_light",
+      "type": "point",
+      "position": {
+        "x": 0,
+        "y": 4,
+        "z": 0
+      },
+      "color": 16777215,
+      "intensity": 4.0,
+      "distance": 15,
+      "castShadow": true
     }
   ],
   "triggers": [

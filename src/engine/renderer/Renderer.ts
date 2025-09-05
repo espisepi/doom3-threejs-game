@@ -15,14 +15,14 @@ export class Renderer {
     private lighting: LightingSystem;
     private shadows: ShadowSystem;
     private postProcessing: PostProcessing;
-    
+
     // Rendering settings
     private renderSettings = {
         antialias: true,
         shadowMapEnabled: true,
         shadowMapType: THREE.PCFSoftShadowMap,
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.0,
+        toneMappingExposure: 1.5,
         outputColorSpace: THREE.SRGBColorSpace
     };
 
@@ -41,7 +41,7 @@ export class Renderer {
             alpha: false,
             powerPreference: 'high-performance'
         });
-        
+
         this.lighting = new LightingSystem();
         this.shadows = new ShadowSystem();
         this.postProcessing = new PostProcessing();
@@ -52,23 +52,23 @@ export class Renderer {
      */
     public async initialize(): Promise<void> {
         console.log('Initializing renderer...');
-        
+
         // Setup renderer
         this.setupRenderer();
-        
+
         // Setup scene
         this.setupScene();
-        
+
         // Initialize subsystems
         await this.camera.initialize();
         await this.lighting.initialize();
         await this.shadows.initialize();
         await this.postProcessing.initialize();
-        
+
         // Add subsystems to scene
         this.scene.add(this.lighting.getAmbientLight());
         this.scene.add(this.lighting.getDirectionalLight());
-        
+
         console.log('Renderer initialized');
     }
 
@@ -76,30 +76,49 @@ export class Renderer {
      * Setup the WebGL renderer
      */
     private setupRenderer(): void {
+        // Clean up any existing canvas elements
+        this.cleanupExistingCanvas();
+
         // Set renderer properties
         this.renderer.setSize(window.innerWidth, window.innerHeight);
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        
+
         // Configure shadow mapping
         this.renderer.shadowMap.enabled = this.renderSettings.shadowMapEnabled;
         this.renderer.shadowMap.type = this.renderSettings.shadowMapType;
-        
+
         // Configure tone mapping
         this.renderer.toneMapping = this.renderSettings.toneMapping;
         this.renderer.toneMappingExposure = this.renderSettings.toneMappingExposure;
         this.renderer.outputColorSpace = this.renderSettings.outputColorSpace;
-        
+
         // Set background color (dark like Doom 3)
         this.renderer.setClearColor(0x000000);
-        
-        // Add canvas to DOM
+
+        // Add canvas to DOM (only if not already added)
         const container = document.getElementById('gameContainer');
-        if (container) {
+        if (container && !container.contains(this.renderer.domElement)) {
             container.appendChild(this.renderer.domElement);
         }
-        
+
         // Handle window resize
         window.addEventListener('resize', () => this.onWindowResize());
+    }
+
+    /**
+     * Clean up any existing canvas elements
+     */
+    private cleanupExistingCanvas(): void {
+        const container = document.getElementById('gameContainer');
+        if (container) {
+            // Remove all existing canvas elements
+            const existingCanvases = container.querySelectorAll('canvas');
+            existingCanvases.forEach(canvas => {
+                if (canvas !== this.renderer.domElement) {
+                    canvas.remove();
+                }
+            });
+        }
     }
 
     /**
@@ -108,10 +127,10 @@ export class Renderer {
     private setupScene(): void {
         // Set scene background
         this.scene.background = new THREE.Color(0x000000);
-        
+
         // Add fog for atmosphere
         this.scene.fog = new THREE.Fog(0x000000, 10, 100);
-        
+
         // Add default geometry for testing
         this.addDefaultGeometry();
     }
@@ -124,22 +143,22 @@ export class Renderer {
         const geometry = new THREE.BoxGeometry(1, 1, 1);
         const material = new THREE.MeshLambertMaterial({ color: 0x666666 });
         const cube = new THREE.Mesh(geometry, material);
-        
+
         cube.position.set(0, 0.5, -5);
         cube.castShadow = true;
         cube.receiveShadow = true;
-        
+
         this.scene.add(cube);
-        
+
         // Add ground plane
         const groundGeometry = new THREE.PlaneGeometry(20, 20);
         const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x333333 });
         const ground = new THREE.Mesh(groundGeometry, groundMaterial);
-        
+
         ground.rotation.x = -Math.PI / 2;
         ground.position.y = 0;
         ground.receiveShadow = true;
-        
+
         this.scene.add(ground);
     }
 
@@ -148,25 +167,25 @@ export class Renderer {
      */
     public render(): void {
         const startTime = performance.now();
-        
+
         // Update camera
         this.camera.update();
-        
+
         // Update lighting
         this.lighting.update();
-        
+
         // Update shadows
         this.shadows.update();
-        
+
         // Render the scene
         this.renderer.render(this.scene, this.camera.getCamera());
-        
+
         // Update post-processing
         this.postProcessing.render();
-        
+
         // Update render stats
         this.updateRenderStats();
-        
+
         this.renderStats.frameTime = performance.now() - startTime;
     }
 
@@ -232,7 +251,7 @@ export class Renderer {
     private onWindowResize(): void {
         const width = window.innerWidth;
         const height = window.innerHeight;
-        
+
         this.camera.resize(width, height);
         this.renderer.setSize(width, height);
     }
@@ -282,7 +301,7 @@ export class Renderer {
                 this.renderSettings.shadowMapType = THREE.PCFSoftShadowMap;
                 break;
         }
-        
+
         this.renderer.shadowMap.enabled = this.renderSettings.shadowMapEnabled;
         this.renderer.shadowMap.type = this.renderSettings.shadowMapType;
     }

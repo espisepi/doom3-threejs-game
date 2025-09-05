@@ -15,16 +15,16 @@ class Doom3Game {
         try {
             // Show loading screen
             this.showLoadingScreen();
-            
+
             // Initialize engine systems
             await this.engine.initialize();
-            
+
             // Load game assets
             await this.loadAssets();
-            
+
             // Start the game
             this.startGame();
-            
+
         } catch (error) {
             console.error('Failed to initialize game:', error);
             this.showError('Failed to initialize game. Please refresh the page.');
@@ -35,15 +35,15 @@ class Doom3Game {
         const loadingScreen = document.getElementById('loadingScreen');
         const loadingText = document.getElementById('loadingText');
         const loadingProgress = document.getElementById('loadingProgress');
-        
+
         if (loadingScreen && loadingText && loadingProgress) {
             loadingScreen.classList.remove('hidden');
-            
+
             // Update loading progress
             this.assetLoader.loadingManager.onProgress = (progress: number) => {
                 loadingProgress.style.width = `${progress * 100}%`;
             };
-            
+
             this.assetLoader.loadingManager.onComplete = () => {
                 loadingText.textContent = 'Initializing game...';
             };
@@ -61,7 +61,7 @@ class Doom3Game {
         if (loadingScreen) {
             loadingScreen.classList.add('hidden');
         }
-        
+
         // Start game loop
         this.engine.start();
     }
@@ -69,7 +69,7 @@ class Doom3Game {
     private showError(message: string): void {
         const loadingScreen = document.getElementById('loadingScreen');
         const loadingText = document.getElementById('loadingText');
-        
+
         if (loadingScreen && loadingText) {
             loadingText.textContent = message;
             loadingText.style.color = '#ff4444';
@@ -77,7 +77,11 @@ class Doom3Game {
     }
 }
 
-// Initialize the game when DOM is loaded
+// Initialize the game when DOM is loaded (only once)
+let gameInstance: Doom3Game | null = null;
+
 document.addEventListener('DOMContentLoaded', () => {
-    new Doom3Game();
+    if (!gameInstance) {
+        gameInstance = new Doom3Game();
+    }
 });

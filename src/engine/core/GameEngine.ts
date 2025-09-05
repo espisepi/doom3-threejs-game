@@ -29,6 +29,7 @@ export class GameEngine {
     // Game state
     private isRunning: boolean = false;
     private isPaused: boolean = false;
+    private isInitialized: boolean = false;
     private lastFrameTime: number = 0;
     private frameCount: number = 0;
     private fps: number = 0;
@@ -49,8 +50,13 @@ export class GameEngine {
      * Initialize all engine systems
      */
     public async initialize(): Promise<void> {
+        if (this.isInitialized) {
+            console.warn('Engine is already initialized');
+            return;
+        }
+
         console.log('Initializing Doom 3 Engine...');
-        
+
         try {
             // Initialize core systems in order
             await this.time.initialize();
@@ -59,18 +65,19 @@ export class GameEngine {
             await this.audio.initialize();
             await this.physics.initialize();
             await this.renderer.initialize();
-            
+
             // Initialize game systems
             await this.entities.initialize();
             await this.levels.initialize();
             await this.weapons.initialize();
             await this.ui.initialize();
-            
+
             // Set up system interconnections
             this.setupSystemConnections();
-            
+
+            this.isInitialized = true;
             console.log('Engine initialization complete');
-            
+
         } catch (error) {
             console.error('Engine initialization failed:', error);
             throw error;
@@ -89,7 +96,7 @@ export class GameEngine {
         console.log('Starting game loop...');
         this.isRunning = true;
         this.lastFrameTime = performance.now();
-        
+
         // Start the main game loop
         this.gameLoop();
     }
@@ -100,7 +107,7 @@ export class GameEngine {
     public stop(): void {
         console.log('Stopping game engine...');
         this.isRunning = false;
-        
+
         // Cleanup systems
         this.cleanup();
     }
@@ -209,7 +216,7 @@ export class GameEngine {
         this.input.onKeyDown = (key: string) => {
             this.events.emit('input:keydown', { key });
         };
-        
+
         this.input.onKeyUp = (key: string) => {
             this.events.emit('input:keyup', { key });
         };
@@ -235,7 +242,7 @@ export class GameEngine {
     private updatePerformanceStats(deltaTime: number): void {
         this.performanceStats.frameTime = deltaTime;
         this.frameCount++;
-        
+
         // Calculate FPS every second
         if (this.frameCount % 60 === 0) {
             this.fps = Math.round(1 / deltaTime);
