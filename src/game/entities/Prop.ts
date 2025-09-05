@@ -154,14 +154,14 @@ export class Prop extends BaseEntity {
     /**
      * Update interactive prop
      */
-    private updateInteractive(deltaTime: number): void {
+    private updateInteractive(_deltaTime: number): void {
         // Override in derived classes for interactive behavior
     }
 
     /**
      * Handle collision
      */
-    private handleCollision(other: BaseEntity, event: any): void {
+    private handleCollision(other: BaseEntity, _event: any): void {
         switch (other.getType()) {
             case 'player':
                 this.handlePlayerCollision(other);
@@ -187,7 +187,7 @@ export class Prop extends BaseEntity {
     /**
      * Handle collision with projectile
      */
-    private handleProjectileCollision(projectile: BaseEntity): void {
+    private handleProjectileCollision(_projectile: BaseEntity): void {
         if (this.isDestructible) {
             this.takeDamage(50); // Projectiles deal significant damage to destructible props
         }
@@ -212,7 +212,7 @@ export class Prop extends BaseEntity {
     /**
      * Player interaction
      */
-    private onPlayerInteract(player: BaseEntity): void {
+    private onPlayerInteract(_player: BaseEntity): void {
         console.log(`Player interacted with prop: ${this.id}`);
         // Override in derived classes for specific interactions
     }
@@ -354,8 +354,10 @@ export class Prop extends BaseEntity {
         
         // Update physics properties
         if (this.physicsBody) {
-            this.physicsBody.material.friction = this.settings.friction;
-            this.physicsBody.material.restitution = this.settings.restitution;
+            if (this.physicsBody.material) {
+                this.physicsBody.material.friction = this.settings.friction;
+                this.physicsBody.material.restitution = this.settings.restitution;
+            }
             this.physicsBody.linearDamping = this.settings.linearDamping;
             this.physicsBody.angularDamping = this.settings.angularDamping;
         }

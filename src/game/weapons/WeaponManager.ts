@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+// import * as THREE from 'three';
 import { EventSystem } from '@engine/systems/EventSystem';
 import { BaseWeapon } from './BaseWeapon';
 import { Pistol } from './Pistol';

@@ -1,0 +1,130 @@
+{
+  "enemies": [
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "health": 50,
+      "maxHealth": 50,
+      "damage": 10,
+      "speed": 2.0,
+      "attackRange": 3.0,
+      "attackDelay": 1.0,
+      "detectionRange": 10.0,
+      "chaseRange": 15.0,
+      "patrolSpeed": 1.0,
+      "chaseSpeed": 3.0,
+      "rotationSpeed": 2.0,
+      "fieldOfView": 1.047,
+      "hearingRange": 8.0,
+      "model": "enemy.json",
+      "sounds": {
+        "spawn": "zombie_spawn.json",
+        "attack": "zombie_attack.json",
+        "death": "zombie_death.json",
+        "pain": "zombie_pain.json"
+      },
+      "ai": {
+        "type": "basic",
+        "behaviors": ["patrol", "chase", "attack"],
+        "patrolPoints": [],
+        "aggressive": false
+      }
+    },
+    {
+      "id": "imp",
+      "name": "Imp",
+      "health": 75,
+      "maxHealth": 75,
+      "damage": 15,
+      "speed": 2.5,
+      "attackRange": 4.0,
+      "attackDelay": 0.8,
+      "detectionRange": 12.0,
+      "chaseRange": 18.0,
+      "patrolSpeed": 1.2,
+      "chaseSpeed": 3.5,
+      "rotationSpeed": 2.5,
+      "fieldOfView": 1.2,
+      "hearingRange": 10.0,
+      "model": "enemy.json",
+      "sounds": {
+        "spawn": "imp_spawn.json",
+        "attack": "imp_attack.json",
+        "death": "imp_death.json",
+        "pain": "imp_pain.json"
+      },
+      "ai": {
+        "type": "aggressive",
+        "behaviors": ["patrol", "chase", "attack", "ranged_attack"],
+        "patrolPoints": [],
+        "aggressive": true,
+        "rangedAttack": {
+          "range": 15.0,
+          "damage": 20,
+          "projectile": "fireball"
+        }
+      }
+    },
+    {
+      "id": "demon",
+      "name": "Demon",
+      "health": 100,
+      "maxHealth": 100,
+      "damage": 25,
+      "speed": 3.0,
+      "attackRange": 5.0,
+      "attackDelay": 1.2,
+      "detectionRange": 15.0,
+      "chaseRange": 20.0,
+      "patrolSpeed": 1.5,
+      "chaseSpeed": 4.0,
+      "rotationSpeed": 3.0,
+      "fieldOfView": 1.4,
+      "hearingRange": 12.0,
+      "model": "enemy.json",
+      "sounds": {
+        "spawn": "demon_spawn.json",
+        "attack": "demon_attack.json",
+        "death": "demon_death.json",
+        "pain": "demon_pain.json"
+      },
+      "ai": {
+        "type": "aggressive",
+        "behaviors": ["patrol", "chase", "attack", "charge"],
+        "patrolPoints": [],
+        "aggressive": true,
+        "charge": {
+          "range": 8.0,
+          "damage": 35,
+          "speed": 6.0
+        }
+      }
+    }
+  ],
+  "spawnGroups": [
+    {
+      "id": "zombie_group",
+      "name": "Zombie Group",
+      "enemies": ["zombie"],
+      "count": 3,
+      "spacing": 2.0,
+      "formation": "scattered"
+    },
+    {
+      "id": "mixed_group",
+      "name": "Mixed Group",
+      "enemies": ["zombie", "imp"],
+      "count": 4,
+      "spacing": 3.0,
+      "formation": "line"
+    },
+    {
+      "id": "boss_group",
+      "name": "Boss Group",
+      "enemies": ["demon"],
+      "count": 1,
+      "spacing": 0.0,
+      "formation": "single"
+    }
+  ]
+}

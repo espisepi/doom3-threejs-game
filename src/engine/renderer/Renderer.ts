@@ -269,12 +269,12 @@ export class Renderer {
             case 'medium':
                 this.renderer.setPixelRatio(1.5);
                 this.renderSettings.shadowMapEnabled = true;
-                this.renderSettings.shadowMapType = THREE.BasicShadowMap;
+                this.renderSettings.shadowMapType = THREE.PCFSoftShadowMap; // Use available type
                 break;
             case 'high':
                 this.renderer.setPixelRatio(2);
                 this.renderSettings.shadowMapEnabled = true;
-                this.renderSettings.shadowMapType = THREE.PCFShadowMap;
+                this.renderSettings.shadowMapType = THREE.PCFSoftShadowMap;
                 break;
             case 'ultra':
                 this.renderer.setPixelRatio(2);

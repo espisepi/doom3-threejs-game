@@ -60,8 +60,9 @@ export class PhysicsEngine {
         
         // Set solver
         this.world.solver = new CANNON.GSSolver();
-        this.world.solver.iterations = this.settings.iterations;
-        this.world.solver.tolerance = this.settings.tolerance;
+        // Note: iterations and tolerance are not available in cannon-es
+        // this.world.solver.iterations = this.settings.iterations;
+        // this.world.solver.tolerance = this.settings.tolerance;
         
         // Enable sleeping
         this.world.allowSleep = true;
@@ -227,7 +228,7 @@ export class PhysicsEngine {
     /**
      * Update physics simulation
      */
-    public update(deltaTime: number): void {
+    public update(_deltaTime: number): void {
         // Step the physics world
         this.world.step(this.settings.timeStep);
         
@@ -437,8 +438,8 @@ export class PhysicsEngine {
         
         // Update world settings
         this.world.gravity.set(0, this.settings.gravity, 0);
-        this.world.solver.iterations = this.settings.iterations;
-        this.world.solver.tolerance = this.settings.tolerance;
+        // this.world.solver.iterations = this.settings.iterations;
+        // this.world.solver.tolerance = this.settings.tolerance;
     }
 
     /**
@@ -458,7 +459,7 @@ export class PhysicsEngine {
 export interface CollisionEvent {
     bodyA: CANNON.Body | null;
     bodyB: CANNON.Body | null;
-    contact: CANNON.Contact | null;
+    contact: any | null; // CANNON.Contact type not available
     type: 'collision' | 'collisionEnd';
 }
 

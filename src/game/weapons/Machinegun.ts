@@ -42,7 +42,7 @@ export class Machinegun extends BaseWeapon {
     /**
      * Update weapon
      */
-    protected updateWeapon(deltaTime: number): void {
+    protected updateWeapon(_deltaTime: number): void {
         // Update weapon-specific logic
     }
 }

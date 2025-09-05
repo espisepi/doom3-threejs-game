@@ -1,0 +1,194 @@
+{
+  "id": "test_level",
+  "name": "Test Level",
+  "description": "A simple test level for Doom 3 Three.js",
+  "spawnPoint": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+  },
+  "entities": [
+    {
+      "type": "enemy",
+      "id": "enemy_1",
+      "position": {"x": 5, "y": 1, "z": 0},
+      "rotation": {"x": 0, "y": 0, "z": 0},
+      "data": {
+        "patrolPoints": [
+          {"x": 5, "y": 1, "z": 0},
+          {"x": 8, "y": 1, "z": 0},
+          {"x": 5, "y": 1, "z": 3},
+          {"x": 2, "y": 1, "z": 0}
+        ]
+      }
+    },
+    {
+      "type": "enemy",
+      "id": "enemy_2",
+      "position": {"x": -5, "y": 1, "z": 0},
+      "rotation": {"x": 0, "y": 0, "z": 0}
+    },
+    {
+      "type": "prop",
+      "id": "barrel_1",
+      "position": {"x": 2, "y": 0.6, "z": 2},
+      "rotation": {"x": 0, "y": 0, "z": 0},
+      "data": {
+        "propType": "barrel",
+        "mass": 1,
+        "isDestructible": true,
+        "health": 50
+      }
+    },
+    {
+      "type": "prop",
+      "id": "crate_1",
+      "position": {"x": -2, "y": 0.6, "z": -2},
+      "rotation": {"x": 0, "y": 0, "z": 0},
+      "data": {
+        "propType": "crate",
+        "mass": 2,
+        "isDestructible": true,
+        "health": 100
+      }
+    },
+    {
+      "type": "prop",
+      "id": "crate_2",
+      "position": {"x": 0, "y": 0.6, "z": 5},
+      "rotation": {"x": 0, "y": 0, "z": 0},
+      "data": {
+        "propType": "crate",
+        "mass": 2,
+        "isDestructible": true,
+        "health": 100
+      }
+    }
+  ],
+  "geometry": [
+    {
+      "id": "floor",
+      "type": "plane",
+      "position": {"x": 0, "y": 0, "z": 0},
+      "rotation": {"x": -1.5708, "y": 0, "z": 0},
+      "scale": {"x": 20, "y": 1, "z": 20},
+      "data": {
+        "texture": "floor_diffuse.svg",
+        "material": "lambert"
+      }
+    },
+    {
+      "id": "wall_north",
+      "type": "box",
+      "position": {"x": 0, "y": 2, "z": -10},
+      "rotation": {"x": 0, "y": 0, "z": 0},
+      "scale": {"x": 20, "y": 4, "z": 1},
+      "data": {
+        "texture": "wall_diffuse.svg",
+        "material": "lambert"
+      }
+    },
+    {
+      "id": "wall_south",
+      "type": "box",
+      "position": {"x": 0, "y": 2, "z": 10},
+      "rotation": {"x": 0, "y": 0, "z": 0},
+      "scale": {"x": 20, "y": 4, "z": 1},
+      "data": {
+        "texture": "wall_diffuse.svg",
+        "material": "lambert"
+      }
+    },
+    {
+      "id": "wall_east",
+      "type": "box",
+      "position": {"x": 10, "y": 2, "z": 0},
+      "rotation": {"x": 0, "y": 0, "z": 0},
+      "scale": {"x": 1, "y": 4, "z": 20},
+      "data": {
+        "texture": "wall_diffuse.svg",
+        "material": "lambert"
+      }
+    },
+    {
+      "id": "wall_west",
+      "type": "box",
+      "position": {"x": -10, "y": 2, "z": 0},
+      "rotation": {"x": 0, "y": 0, "z": 0},
+      "scale": {"x": 1, "y": 4, "z": 20},
+      "data": {
+        "texture": "wall_diffuse.svg",
+        "material": "lambert"
+      }
+    }
+  ],
+  "lights": [
+    {
+      "id": "ambient_light",
+      "type": "ambient",
+      "color": 0x404040,
+      "intensity": 0.1
+    },
+    {
+      "id": "directional_light",
+      "type": "directional",
+      "position": {"x": 10, "y": 10, "z": 5},
+      "color": 0xffffff,
+      "intensity": 0.8,
+      "castShadow": true
+    },
+    {
+      "id": "point_light_1",
+      "type": "point",
+      "position": {"x": 5, "y": 3, "z": 0},
+      "color": 0xff4444,
+      "intensity": 2,
+      "distance": 10,
+      "castShadow": true
+    },
+    {
+      "id": "point_light_2",
+      "type": "point",
+      "position": {"x": -5, "y": 3, "z": 0},
+      "color": 0x4444ff,
+      "intensity": 2,
+      "distance": 10,
+      "castShadow": true
+    },
+    {
+      "id": "point_light_3",
+      "type": "point",
+      "position": {"x": 0, "y": 3, "z": 5},
+      "color": 0x44ff44,
+      "intensity": 2,
+      "distance": 10,
+      "castShadow": true
+    },
+    {
+      "id": "flicker_light",
+      "type": "point",
+      "position": {"x": 0, "y": 2, "z": -3},
+      "color": 0xffaa00,
+      "intensity": 1.5,
+      "distance": 8,
+      "castShadow": true,
+      "effects": {
+        "flicker": {
+          "minIntensity": 0.1,
+          "maxIntensity": 0.5
+        }
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "id": "spawn_trigger",
+      "type": "spawn",
+      "position": {"x": 0, "y": 0.5, "z": 0},
+      "size": {"x": 2, "y": 1, "z": 2},
+      "data": {
+        "enabled": true
+      }
+    }
+  ]
+}

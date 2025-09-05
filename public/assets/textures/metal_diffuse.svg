@@ -1,0 +1,13 @@
+<svg width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="metalPattern" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#C0C0C0"/>
+      <rect x="0" y="0" width="16" height="1" fill="#A0A0A0"/>
+      <rect x="0" y="15" width="16" height="1" fill="#A0A0A0"/>
+      <rect x="0" y="0" width="1" height="16" fill="#A0A0A0"/>
+      <rect x="15" y="0" width="1" height="16" fill="#A0A0A0"/>
+      <rect x="7" y="7" width="2" height="2" fill="#808080"/>
+    </pattern>
+  </defs>
+  <rect width="256" height="256" fill="url(#metalPattern)"/>
+</svg>

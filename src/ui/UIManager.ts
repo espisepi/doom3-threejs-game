@@ -10,11 +10,11 @@ export class UIManager {
     private hud: HUD;
     private menuSystem: MenuSystem;
     private eventSystem: EventSystem;
-    
+
     // UI state
-    private isMenuOpen: boolean = false;
+    private menuOpen: boolean = false;
     private currentMenu: string | null = null;
-    
+
     // UI settings
     private settings = {
         showHUD: true,
@@ -35,16 +35,16 @@ export class UIManager {
      */
     public async initialize(): Promise<void> {
         console.log('Initializing UI manager...');
-        
+
         // Initialize HUD
         await this.hud.initialize();
-        
+
         // Initialize menu system
         await this.menuSystem.initialize();
-        
+
         // Setup event listeners
         this.setupEventListeners();
-        
+
         console.log('UI manager initialized');
     }
 
@@ -56,24 +56,24 @@ export class UIManager {
         this.eventSystem.on('game:pause', () => {
             this.showMenu('pause');
         });
-        
+
         this.eventSystem.on('game:resume', () => {
             this.hideMenu();
         });
-        
-        this.eventSystem.on('player:health_changed', (data) => {
+
+        this.eventSystem.on('player:health_changed', (data: any) => {
             this.hud.updateHealth(data.health, data.maxHealth);
         });
-        
-        this.eventSystem.on('player:armor_changed', (data) => {
+
+        this.eventSystem.on('player:armor_changed', (data: any) => {
             this.hud.updateArmor(data.armor, data.maxArmor);
         });
-        
-        this.eventSystem.on('weapon:switched', (data) => {
+
+        this.eventSystem.on('weapon:switched', (data: any) => {
             this.hud.updateWeapon(data.weaponId, data.weapon);
         });
-        
-        this.eventSystem.on('weapon:ammo_changed', (data) => {
+
+        this.eventSystem.on('weapon:ammo_changed', (data: any) => {
             this.hud.updateAmmo(data.current, data.max);
         });
     }
@@ -86,7 +86,7 @@ export class UIManager {
         if (this.settings.showHUD) {
             this.hud.update(deltaTime);
         }
-        
+
         // Update menu system
         this.menuSystem.update(deltaTime);
     }
@@ -96,9 +96,9 @@ export class UIManager {
      */
     public showMenu(menuId: string): void {
         this.currentMenu = menuId;
-        this.isMenuOpen = true;
+        this.menuOpen = true;
         this.menuSystem.showMenu(menuId);
-        
+
         // Hide HUD when menu is open
         this.hud.setVisible(false);
     }
@@ -111,9 +111,9 @@ export class UIManager {
             this.menuSystem.hideMenu(this.currentMenu);
             this.currentMenu = null;
         }
-        
-        this.isMenuOpen = false;
-        
+
+        this.menuOpen = false;
+
         // Show HUD when menu is closed
         this.hud.setVisible(true);
     }
@@ -122,7 +122,7 @@ export class UIManager {
      * Toggle menu
      */
     public toggleMenu(menuId: string): void {
-        if (this.isMenuOpen && this.currentMenu === menuId) {
+        if (this.menuOpen && this.currentMenu === menuId) {
             this.hideMenu();
         } else {
             this.showMenu(menuId);
@@ -133,7 +133,7 @@ export class UIManager {
      * Check if menu is open
      */
     public isMenuOpen(): boolean {
-        return this.isMenuOpen;
+        return this.menuOpen;
     }
 
     /**
@@ -246,7 +246,7 @@ export class UIManager {
      */
     public setSettings(settings: Partial<typeof this.settings>): void {
         Object.assign(this.settings, settings);
-        
+
         // Apply settings
         this.hud.setVisible(this.settings.showHUD);
         this.hud.setCrosshairVisible(this.settings.showCrosshair);

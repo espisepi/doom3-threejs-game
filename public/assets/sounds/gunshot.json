@@ -1,0 +1,15 @@
+{
+  "type": "gunshot",
+  "description": "Gunshot sound effect",
+  "duration": 0.5,
+  "loop": false,
+  "volume": 0.8,
+  "frequency": 200,
+  "waveform": "noise",
+  "envelope": {
+    "attack": 0.01,
+    "decay": 0.1,
+    "sustain": 0.3,
+    "release": 0.4
+  }
+}

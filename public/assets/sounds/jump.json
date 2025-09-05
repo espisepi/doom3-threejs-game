@@ -1,0 +1,15 @@
+{
+  "type": "jump",
+  "description": "Jump sound effect",
+  "duration": 0.2,
+  "loop": false,
+  "volume": 0.5,
+  "frequency": 150,
+  "waveform": "triangle",
+  "envelope": {
+    "attack": 0.02,
+    "decay": 0.05,
+    "sustain": 0.05,
+    "release": 0.08
+  }
+}

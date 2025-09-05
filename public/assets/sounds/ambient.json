@@ -1,0 +1,15 @@
+{
+  "type": "ambient",
+  "description": "Ambient background sound for Doom 3 atmosphere",
+  "duration": 30.0,
+  "loop": true,
+  "volume": 0.3,
+  "frequency": 60,
+  "waveform": "sine",
+  "notes": [
+    {"time": 0, "freq": 60, "duration": 2},
+    {"time": 2, "freq": 65, "duration": 2},
+    {"time": 4, "freq": 70, "duration": 2},
+    {"time": 6, "freq": 65, "duration": 2}
+  ]
+}

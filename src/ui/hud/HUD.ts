@@ -3,9 +3,9 @@
  * Handles health, armor, ammo, crosshair, and other game information display
  */
 export class HUD {
-    private visible: boolean = true;
-    private crosshairVisible: boolean = true;
-    private fpsVisible: boolean = false;
+    // private visible: boolean = true;
+    // private crosshairVisible: boolean = true;
+    // private fpsVisible: boolean = false;
     private debugInfoVisible: boolean = false;
     
     // HUD elements
@@ -376,7 +376,7 @@ export class HUD {
     /**
      * Update HUD
      */
-    public update(deltaTime: number): void {
+    public update(_deltaTime: number): void {
         // Update HUD elements
         this.updateHealthBar();
         this.updateArmorBar();
@@ -503,7 +503,7 @@ export class HUD {
     /**
      * Update weapon
      */
-    public updateWeapon(weaponId: string, weapon: any): void {
+    public updateWeapon(weaponId: string, _weapon: any): void {
         this.currentWeapon = weaponId;
     }
 
@@ -545,7 +545,7 @@ export class HUD {
     /**
      * Show damage indicator
      */
-    public showDamageIndicator(direction: number, intensity: number): void {
+    public showDamageIndicator(_direction: number, intensity: number): void {
         if (!this.damageIndicator) return;
         
         // Create red overlay effect
@@ -568,11 +568,11 @@ export class HUD {
     /**
      * Set HUD visibility
      */
-    public setVisible(visible: boolean): void {
-        this.visible = visible;
+    public setVisible(_visible: boolean): void {
+        // this.visible = visible;
         const hud = document.getElementById('hud');
         if (hud) {
-            hud.style.display = visible ? 'block' : 'none';
+            hud.style.display = _visible ? 'block' : 'none';
         }
     }
 
@@ -580,7 +580,7 @@ export class HUD {
      * Set crosshair visibility
      */
     public setCrosshairVisible(visible: boolean): void {
-        this.crosshairVisible = visible;
+        // this.crosshairVisible = visible;
         if (this.crosshair) {
             this.crosshair.style.display = visible ? 'block' : 'none';
         }
@@ -590,7 +590,7 @@ export class HUD {
      * Set FPS counter visibility
      */
     public setFPSVisible(visible: boolean): void {
-        this.fpsVisible = visible;
+        // this.fpsVisible = visible;
         if (this.fpsCounter) {
             this.fpsCounter.style.display = visible ? 'block' : 'none';
         }

@@ -12,8 +12,8 @@ export class Enemy extends BaseEntity {
     private health: number = 50;
     private maxHealth: number = 50;
     private damage: number = 10;
-    private speed: number = 2.0;
-    private attackRange: number = 3.0;
+    // private speed: number = 2.0;
+    // private attackRange: number = 3.0;
     private attackCooldown: number = 0;
     private attackDelay: number = 1.0;
     
@@ -143,7 +143,7 @@ export class Enemy extends BaseEntity {
     /**
      * Update idle state
      */
-    private updateIdle(deltaTime: number): void {
+    private updateIdle(_deltaTime: number): void {
         // Look for player
         if (this.canSeePlayer()) {
             this.aiState = 'chase';
@@ -351,7 +351,7 @@ export class Enemy extends BaseEntity {
     /**
      * Handle collision
      */
-    private handleCollision(other: BaseEntity, event: any): void {
+    private handleCollision(other: BaseEntity, _event: any): void {
         switch (other.getType()) {
             case 'player':
                 // Handle collision with player

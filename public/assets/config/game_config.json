@@ -1,0 +1,154 @@
+{
+  "game": {
+    "name": "Doom 3 Three.js",
+    "version": "1.0.0",
+    "description": "Doom 3-like FPS game built with Three.js and TypeScript",
+    "author": "Your Name",
+    "license": "MIT"
+  },
+  "graphics": {
+    "renderer": {
+      "antialias": true,
+      "shadowMapEnabled": true,
+      "shadowMapType": "PCFSoftShadowMap",
+      "toneMapping": "ACESFilmicToneMapping",
+      "toneMappingExposure": 1.0,
+      "outputColorSpace": "SRGBColorSpace"
+    },
+    "quality": {
+      "low": {
+        "pixelRatio": 1,
+        "shadowMapEnabled": false,
+        "shadowMapSize": 512
+      },
+      "medium": {
+        "pixelRatio": 1.5,
+        "shadowMapEnabled": true,
+        "shadowMapType": "BasicShadowMap",
+        "shadowMapSize": 1024
+      },
+      "high": {
+        "pixelRatio": 2,
+        "shadowMapEnabled": true,
+        "shadowMapType": "PCFShadowMap",
+        "shadowMapSize": 2048
+      },
+      "ultra": {
+        "pixelRatio": 2,
+        "shadowMapEnabled": true,
+        "shadowMapType": "PCFSoftShadowMap",
+        "shadowMapSize": 4096
+      }
+    }
+  },
+  "physics": {
+    "gravity": -9.82,
+    "timeStep": 0.016,
+    "iterations": 3,
+    "tolerance": 0.001,
+    "broadphase": "NaiveBroadphase",
+    "solver": "GSSolver"
+  },
+  "audio": {
+    "masterVolume": 1.0,
+    "sfxVolume": 0.8,
+    "musicVolume": 0.6,
+    "voiceVolume": 0.7,
+    "dopplerFactor": 1.0,
+    "speedOfSound": 343.3,
+    "distanceModel": "exponential",
+    "rolloffFactor": 1.0,
+    "refDistance": 1.0,
+    "maxDistance": 10000.0
+  },
+  "input": {
+    "mouseSensitivity": 0.002,
+    "invertMouseY": false,
+    "gamepadDeadzone": 0.1,
+    "gamepadSensitivity": 1.0
+  },
+  "player": {
+    "health": 100,
+    "maxHealth": 100,
+    "armor": 0,
+    "maxArmor": 100,
+    "moveSpeed": 5.0,
+    "jumpHeight": 5.0,
+    "sprintMultiplier": 1.5,
+    "mouseSensitivity": 0.002,
+    "maxLookAngle": 1.47,
+    "eyeHeight": 1.8,
+    "collisionRadius": 0.5,
+    "collisionHeight": 1.8
+  },
+  "weapons": {
+    "autoSwitch": true,
+    "weaponSwitchTime": 0.3,
+    "reloadTime": 1.0,
+    "crosshair": {
+      "enabled": true,
+      "size": 20,
+      "color": "#ff6b35",
+      "thickness": 2
+    }
+  },
+  "ui": {
+    "showHUD": true,
+    "showCrosshair": true,
+    "showFPS": false,
+    "showDebugInfo": false,
+    "uiScale": 1.0,
+    "hud": {
+      "healthBar": {
+        "position": "bottom-left",
+        "size": {"width": 200, "height": 20},
+        "color": "#ff4444"
+      },
+      "armorBar": {
+        "position": "bottom-left",
+        "size": {"width": 200, "height": 20},
+        "color": "#4444ff"
+      },
+      "ammoDisplay": {
+        "position": "bottom-right",
+        "fontSize": 24,
+        "color": "#ff6b35"
+      },
+      "weaponDisplay": {
+        "position": "bottom-right",
+        "fontSize": 18,
+        "color": "#ff6b35"
+      }
+    }
+  },
+  "levels": {
+    "autoLoad": true,
+    "preloadNext": true,
+    "levelTransitionTime": 1.0,
+    "defaultLevel": "test_level"
+  },
+  "enemies": {
+    "spawnRate": 1.0,
+    "maxEnemies": 20,
+    "respawnTime": 30.0,
+    "aiUpdateRate": 60.0
+  },
+  "effects": {
+    "muzzleFlash": true,
+    "shellEjection": true,
+    "smoke": true,
+    "explosions": true,
+    "particles": true,
+    "screenShake": true,
+    "damageIndicator": true
+  },
+  "debug": {
+    "enabled": false,
+    "showFPS": false,
+    "showStats": false,
+    "showWireframe": false,
+    "showBoundingBoxes": false,
+    "showPhysics": false,
+    "showAI": false
+  }
+}

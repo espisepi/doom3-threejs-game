@@ -1,0 +1,15 @@
+{
+  "type": "ammo",
+  "description": "Ammo pickup sound effect",
+  "duration": 0.2,
+  "loop": false,
+  "volume": 0.3,
+  "frequency": 500,
+  "waveform": "triangle",
+  "envelope": {
+    "attack": 0.02,
+    "decay": 0.05,
+    "sustain": 0.08,
+    "release": 0.05
+  }
+}

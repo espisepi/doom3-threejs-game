@@ -22,7 +22,7 @@ export class EntityManager {
     private renderer: Renderer;
     
     // Entity management
-    private nextEntityId: number = 0;
+    // private nextEntityId: number = 0;
     private entitiesToRemove: Set<string> = new Set();
     private entitiesToAdd: BaseEntity[] = [];
 
@@ -115,7 +115,17 @@ export class EntityManager {
         }
 
         try {
-            const entity = new EntityClass(id, data);
+            // Create entity instance - we need to handle this differently since BaseEntity is abstract
+            let entity: BaseEntity;
+            if (type === 'player') {
+                entity = new Player(id, data);
+            } else if (type === 'enemy') {
+                entity = new Enemy(id, data);
+            } else if (type === 'prop') {
+                entity = new Prop(id, data);
+            } else {
+                throw new Error(`Unknown entity type: ${type}`);
+            }
             await entity.initialize();
             
             this.entities.set(id, entity);

@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "version": 4.5,
+    "type": "Object",
+    "generator": "Doom 3 Three.js Crate Model"
+  },
+  "geometries": [
+    {
+      "uuid": "crate-geometry",
+      "type": "BoxGeometry",
+      "width": 1.2,
+      "height": 1.2,
+      "depth": 1.2,
+      "widthSegments": 1,
+      "heightSegments": 1,
+      "depthSegments": 1
+    }
+  ],
+  "materials": [
+    {
+      "uuid": "crate-material",
+      "type": "MeshLambertMaterial",
+      "color": 0x654321
+    }
+  ],
+  "object": {
+    "uuid": "crate-object",
+    "type": "Mesh",
+    "geometry": "crate-geometry",
+    "material": "crate-material",
+    "position": [0, 0.6, 0],
+    "rotation": [0, 0, 0],
+    "scale": [1, 1, 1],
+    "castShadow": true,
+    "receiveShadow": true
+  }
+}

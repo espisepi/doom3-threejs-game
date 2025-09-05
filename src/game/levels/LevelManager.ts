@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { EventSystem } from '@engine/systems/EventSystem';
-import { LoadingManager } from '@engine/core/LoadingManager';
+// import { LoadingManager } from '@engine/core/LoadingManager';
 
 /**
  * Level manager following Doom 3's level architecture
@@ -10,7 +10,7 @@ export class LevelManager {
     private currentLevel: string | null = null;
     private levels: Map<string, LevelData> = new Map();
     private eventSystem: EventSystem;
-    private loadingManager: LoadingManager;
+    // private loadingManager: LoadingManager;
     
     // Level settings
     private settings = {
@@ -21,7 +21,7 @@ export class LevelManager {
 
     constructor() {
         this.eventSystem = new EventSystem();
-        this.loadingManager = new LoadingManager();
+        // this.loadingManager = new LoadingManager();
     }
 
     /**
@@ -170,7 +170,7 @@ export class LevelManager {
     /**
      * Update level manager
      */
-    public update(deltaTime: number): void {
+    public update(_deltaTime: number): void {
         // Update level-specific logic
     }
 

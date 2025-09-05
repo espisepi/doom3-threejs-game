@@ -1,12 +1,12 @@
 import { GameEngine } from '@engine/core/GameEngine';
-import { LoadingManager } from '@engine/core/LoadingManager';
+import { AssetLoader } from './utils/AssetLoader';
 
 class Doom3Game {
     private engine: GameEngine;
-    private loadingManager: LoadingManager;
+    private assetLoader: AssetLoader;
 
     constructor() {
-        this.loadingManager = new LoadingManager();
+        this.assetLoader = new AssetLoader();
         this.engine = new GameEngine();
         this.init();
     }
@@ -40,26 +40,19 @@ class Doom3Game {
             loadingScreen.classList.remove('hidden');
             
             // Update loading progress
-            this.loadingManager.onProgress = (progress: number) => {
+            this.assetLoader.loadingManager.onProgress = (progress: number) => {
                 loadingProgress.style.width = `${progress * 100}%`;
             };
             
-            this.loadingManager.onComplete = () => {
+            this.assetLoader.loadingManager.onComplete = () => {
                 loadingText.textContent = 'Initializing game...';
             };
         }
     }
 
     private async loadAssets(): Promise<void> {
-        // Load core assets
-        await this.loadingManager.loadAssets([
-            { type: 'texture', path: '/assets/textures/wall_diffuse.jpg' },
-            { type: 'texture', path: '/assets/textures/wall_normal.jpg' },
-            { type: 'model', path: '/assets/models/player.glb' },
-            { type: 'sound', path: '/assets/sounds/ambient.mp3' },
-            { type: 'shader', path: '/assets/shaders/doom3.vert' },
-            { type: 'shader', path: '/assets/shaders/doom3.frag' }
-        ]);
+        // Load all game assets
+        await this.assetLoader.loadAllAssets();
     }
 
     private startGame(): void {

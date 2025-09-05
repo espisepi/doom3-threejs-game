@@ -1,0 +1,15 @@
+{
+  "type": "death",
+  "description": "Death sound effect",
+  "duration": 1.0,
+  "loop": false,
+  "volume": 1.0,
+  "frequency": 50,
+  "waveform": "noise",
+  "envelope": {
+    "attack": 0.1,
+    "decay": 0.3,
+    "sustain": 0.4,
+    "release": 0.2
+  }
+}

@@ -15,16 +15,16 @@ import { TimeManager } from '@engine/systems/TimeManager';
  */
 export class GameEngine {
     // Core systems (similar to Doom 3's modular architecture)
-    public renderer: Renderer;
-    public physics: PhysicsEngine;
-    public audio: AudioEngine;
-    public input: InputManager;
-    public entities: EntityManager;
-    public levels: LevelManager;
-    public weapons: WeaponManager;
-    public ui: UIManager;
-    public events: EventSystem;
-    public time: TimeManager;
+    public renderer!: Renderer;
+    public physics!: PhysicsEngine;
+    public audio!: AudioEngine;
+    public input!: InputManager;
+    public entities!: EntityManager;
+    public levels!: LevelManager;
+    public weapons!: WeaponManager;
+    public ui!: UIManager;
+    public events!: EventSystem;
+    public time!: TimeManager;
 
     // Game state
     private isRunning: boolean = false;
@@ -148,7 +148,7 @@ export class GameEngine {
         this.time.update(deltaTime);
 
         // Update input
-        this.input.update(deltaTime);
+        this.input.update();
 
         // Update physics
         const physicsStart = performance.now();
@@ -165,7 +165,7 @@ export class GameEngine {
         this.levels.update(deltaTime);
 
         // Update audio
-        this.audio.update(deltaTime);
+        this.audio.update();
 
         // Update UI
         this.ui.update(deltaTime);

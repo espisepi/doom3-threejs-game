@@ -1,0 +1,12 @@
+<svg width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="floorPattern" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#696969"/>
+      <rect x="0" y="0" width="32" height="1" fill="#555555"/>
+      <rect x="0" y="31" width="32" height="1" fill="#555555"/>
+      <rect x="0" y="0" width="1" height="32" fill="#555555"/>
+      <rect x="31" y="0" width="1" height="32" fill="#555555"/>
+    </pattern>
+  </defs>
+  <rect width="256" height="256" fill="url(#floorPattern)"/>
+</svg>

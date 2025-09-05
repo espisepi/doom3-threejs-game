@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { BaseEntity } from './BaseEntity';
-import { PhysicsEngine } from '@engine/physics/PhysicsEngine';
+// import { PhysicsEngine } from '@engine/physics/PhysicsEngine';
 import { InputManager } from '@engine/input/InputManager';
 import { AudioEngine } from '@engine/audio/AudioEngine';
 
@@ -18,7 +18,7 @@ export class Player extends BaseEntity {
     private ammo: Map<string, number> = new Map();
     
     // Player movement
-    private velocity: THREE.Vector3 = new THREE.Vector3();
+    // private velocity: THREE.Vector3 = new THREE.Vector3();
     private isGrounded: boolean = true;
     private jumpCooldown: number = 0;
     private sprintMultiplier: number = 1.5;
@@ -125,11 +125,11 @@ export class Player extends BaseEntity {
     /**
      * Update input handling
      */
-    private updateInput(deltaTime: number): void {
+    private updateInput(_deltaTime: number): void {
         if (!this.input) return;
         
         // Handle movement input
-        const moveInput = this.getMovementInput();
+        // const moveInput = this.getMovementInput();
         
         // Handle mouse look
         const mouseDelta = this.input.getMouseDelta();
@@ -180,7 +180,7 @@ export class Player extends BaseEntity {
     /**
      * Update movement
      */
-    private updateMovement(deltaTime: number): void {
+    private updateMovement(_deltaTime: number): void {
         if (!this.physicsBody) return;
         
         const moveInput = this.getMovementInput();
@@ -248,7 +248,7 @@ export class Player extends BaseEntity {
     /**
      * Handle collision
      */
-    private handleCollision(other: BaseEntity, event: any): void {
+    private handleCollision(other: BaseEntity, _event: any): void {
         // Handle different collision types
         switch (other.getType()) {
             case 'enemy':

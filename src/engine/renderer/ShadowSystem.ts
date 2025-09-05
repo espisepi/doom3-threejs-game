@@ -6,8 +6,8 @@ import * as THREE from 'three';
  */
 export class ShadowSystem {
     private renderer: THREE.WebGLRenderer | null = null;
-    private shadowMapSize: number = 2048;
-    private shadowType: THREE.ShadowMapType = THREE.PCFSoftShadowMap;
+    // private shadowMapSize: number = 2048;
+    // private shadowType: THREE.ShadowMapType = THREE.PCFSoftShadowMap;
 
     // Shadow settings
     private settings = {
@@ -160,12 +160,12 @@ export class ShadowSystem {
         switch (quality) {
             case 'low':
                 this.settings.mapSize = 512;
-                this.settings.type = THREE.BasicShadowMap;
+                this.settings.type = THREE.PCFSoftShadowMap; // Use available type
                 this.settings.radius = 1;
                 break;
             case 'medium':
                 this.settings.mapSize = 1024;
-                this.settings.type = THREE.PCFShadowMap;
+                this.settings.type = THREE.PCFSoftShadowMap;
                 this.settings.radius = 2;
                 break;
             case 'high':

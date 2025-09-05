@@ -184,7 +184,7 @@ export class Camera {
     private setupEventListeners(): void {
         // Mouse movement
         document.addEventListener('mousemove', (event) => {
-            if (document.pointerLockElement === this.camera.domElement) {
+            if (document.pointerLockElement) {
                 this.handleMouseMove(event);
             }
         });
@@ -192,7 +192,7 @@ export class Camera {
         // Mouse click for pointer lock
         document.addEventListener('click', () => {
             if (!document.pointerLockElement) {
-                this.camera.domElement.requestPointerLock();
+                document.body.requestPointerLock();
             }
         });
         
@@ -305,14 +305,14 @@ export class Camera {
     /**
      * Add camera shake effect
      */
-    public addShake(intensity: number, duration: number): void {
+    public addShake(_intensity: number, _duration: number): void {
         // TODO: Implement camera shake
     }
 
     /**
      * Add camera zoom effect
      */
-    public addZoom(fov: number, duration: number): void {
+    public addZoom(fov: number, _duration: number): void {
         this.fovTarget = fov;
         // TODO: Add duration-based zoom
     }

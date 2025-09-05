@@ -1,0 +1,15 @@
+{
+  "type": "damage",
+  "description": "Damage sound effect",
+  "duration": 0.4,
+  "loop": false,
+  "volume": 0.7,
+  "frequency": 80,
+  "waveform": "sawtooth",
+  "envelope": {
+    "attack": 0.01,
+    "decay": 0.1,
+    "sustain": 0.2,
+    "release": 0.09
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "armor",
+  "description": "Armor pickup sound effect",
+  "duration": 0.3,
+  "loop": false,
+  "volume": 0.5,
+  "frequency": 300,
+  "waveform": "square",
+  "envelope": {
+    "attack": 0.05,
+    "decay": 0.1,
+    "sustain": 0.1,
+    "release": 0.05
+  }
+}

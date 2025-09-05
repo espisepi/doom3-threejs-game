@@ -1,0 +1,15 @@
+{
+  "type": "heal",
+  "description": "Heal sound effect",
+  "duration": 0.6,
+  "loop": false,
+  "volume": 0.5,
+  "frequency": 400,
+  "waveform": "sine",
+  "envelope": {
+    "attack": 0.1,
+    "decay": 0.2,
+    "sustain": 0.2,
+    "release": 0.1
+  }
+}

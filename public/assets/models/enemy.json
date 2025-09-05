@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "version": 4.5,
+    "type": "Object",
+    "generator": "Doom 3 Three.js Enemy Model"
+  },
+  "geometries": [
+    {
+      "uuid": "enemy-geometry",
+      "type": "CapsuleGeometry",
+      "radius": 0.4,
+      "length": 1.6,
+      "capSubdivisions": 4,
+      "radialSegments": 8
+    }
+  ],
+  "materials": [
+    {
+      "uuid": "enemy-material",
+      "type": "MeshLambertMaterial",
+      "color": 0xff4444,
+      "transparent": true,
+      "opacity": 0.9
+    }
+  ],
+  "object": {
+    "uuid": "enemy-object",
+    "type": "Mesh",
+    "geometry": "enemy-geometry",
+    "material": "enemy-material",
+    "position": [0, 0.8, 0],
+    "rotation": [0, 0, 0],
+    "scale": [1, 1, 1],
+    "castShadow": true,
+    "receiveShadow": true
+  }
+}

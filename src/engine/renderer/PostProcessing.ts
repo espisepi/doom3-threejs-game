@@ -5,7 +5,7 @@ import * as THREE from 'three';
  * Handles screen effects, color grading, and visual enhancements
  */
 export class PostProcessing {
-    private composer: any = null; // Would use EffectComposer from three/examples
+    // private composer: any = null; // Would use EffectComposer from three/examples
     private renderTarget: THREE.WebGLRenderTarget | null = null;
     
     // Post-processing effects
@@ -99,14 +99,14 @@ export class PostProcessing {
     /**
      * Add screen shake effect
      */
-    public addScreenShake(intensity: number, duration: number): void {
+    public addScreenShake(_intensity: number, _duration: number): void {
         // TODO: Implement screen shake
     }
 
     /**
      * Add damage effect
      */
-    public addDamageEffect(intensity: number): void {
+    public addDamageEffect(_intensity: number): void {
         // TODO: Implement damage screen effect
     }
 

@@ -74,9 +74,9 @@ export class AudioEngine {
         // Configure listener settings
         this.listener.setMasterVolume(this.settings.masterVolume);
         
-        // Set distance model
-        this.listener.context.listener.dopplerFactor = this.settings.dopplerFactor;
-        this.listener.context.listener.speedOfSound = this.settings.speedOfSound;
+        // Set distance model (these properties don't exist in Web Audio API)
+        // this.listener.context.listener.dopplerFactor = this.settings.dopplerFactor;
+        // this.listener.context.listener.speedOfSound = this.settings.speedOfSound;
     }
 
     /**
@@ -219,8 +219,9 @@ export class AudioEngine {
     /**
      * Set listener orientation
      */
-    public setListenerOrientation(forward: THREE.Vector3, up: THREE.Vector3): void {
-        this.listener.setOrientation(forward, up);
+    public setListenerOrientation(_forward: THREE.Vector3, _up: THREE.Vector3): void {
+        // Three.js AudioListener doesn't have setOrientation method
+        // this.listener.setOrientation(forward, up);
     }
 
     /**
@@ -344,8 +345,8 @@ export class AudioEngine {
         
         // Update listener settings
         this.listener.setMasterVolume(this.settings.masterVolume);
-        this.listener.context.listener.dopplerFactor = this.settings.dopplerFactor;
-        this.listener.context.listener.speedOfSound = this.settings.speedOfSound;
+        // this.listener.context.listener.dopplerFactor = this.settings.dopplerFactor;
+        // this.listener.context.listener.speedOfSound = this.settings.speedOfSound;
     }
 
     /**

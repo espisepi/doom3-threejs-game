@@ -4,7 +4,7 @@
  */
 export class TimeManager {
     private startTime: number = 0;
-    private lastTime: number = 0;
+    // private lastTime: number = 0;
     private deltaTime: number = 0;
     private gameTime: number = 0;
     private timeScale: number = 1.0;
@@ -16,7 +16,7 @@ export class TimeManager {
 
     public async initialize(): Promise<void> {
         this.startTime = performance.now();
-        this.lastTime = this.startTime;
+        // this.lastTime = this.startTime;
         this.gameTime = 0;
         this.deltaTime = 0;
         console.log('TimeManager initialized');
@@ -33,7 +33,7 @@ export class TimeManager {
             this.deltaTime = 0;
         }
         
-        this.lastTime = performance.now();
+        // this.lastTime = performance.now();
     }
 
     /**
