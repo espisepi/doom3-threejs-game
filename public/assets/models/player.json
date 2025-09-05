@@ -18,7 +18,7 @@
     {
       "uuid": "player-material",
       "type": "MeshLambertMaterial",
-      "color": 0x4444ff,
+      "color": 4476159,
       "transparent": true,
       "opacity": 0.8
     }
@@ -28,9 +28,21 @@
     "type": "Mesh",
     "geometry": "player-geometry",
     "material": "player-material",
-    "position": [0, 0.9, 0],
-    "rotation": [0, 0, 0],
-    "scale": [1, 1, 1],
+    "position": [
+      0,
+      0.9,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
     "castShadow": true,
     "receiveShadow": true
   }

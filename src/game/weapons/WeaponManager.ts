@@ -15,10 +15,10 @@ export class WeaponManager {
     private currentWeapon: string | null = null;
     private weaponOrder: string[] = [];
     private currentWeaponIndex: number = 0;
-    
+
     // Weapon systems
     private eventSystem: EventSystem;
-    
+
     // Weapon settings
     private settings = {
         autoSwitch: true,
@@ -36,17 +36,17 @@ export class WeaponManager {
      */
     public async initialize(): Promise<void> {
         console.log('Initializing weapon manager...');
-        
+
         // Initialize all weapons
         for (const weapon of this.weapons.values()) {
             await weapon.initialize();
         }
-        
+
         // Set default weapon
         if (this.weaponOrder.length > 0) {
             this.switchToWeapon(this.weaponOrder[0]);
         }
-        
+
         console.log('Weapon manager initialized');
     }
 
@@ -59,7 +59,7 @@ export class WeaponManager {
         this.weapons.set('shotgun', new Shotgun());
         this.weapons.set('machinegun', new Machinegun());
         this.weapons.set('rocket_launcher', new RocketLauncher());
-        
+
         // Set weapon order
         this.weaponOrder = ['pistol', 'shotgun', 'machinegun', 'rocket_launcher'];
     }
@@ -69,7 +69,7 @@ export class WeaponManager {
      */
     public switchToNextWeapon(): void {
         if (this.weaponOrder.length === 0) return;
-        
+
         this.currentWeaponIndex = (this.currentWeaponIndex + 1) % this.weaponOrder.length;
         const nextWeapon = this.weaponOrder[this.currentWeaponIndex];
         this.switchToWeapon(nextWeapon);
@@ -80,7 +80,7 @@ export class WeaponManager {
      */
     public switchToPreviousWeapon(): void {
         if (this.weaponOrder.length === 0) return;
-        
+
         this.currentWeaponIndex = (this.currentWeaponIndex - 1 + this.weaponOrder.length) % this.weaponOrder.length;
         const prevWeapon = this.weaponOrder[this.currentWeaponIndex];
         this.switchToWeapon(prevWeapon);
@@ -95,26 +95,26 @@ export class WeaponManager {
             console.error(`Weapon not found: ${weaponId}`);
             return;
         }
-        
+
         // Hide current weapon
         if (this.currentWeapon) {
             const currentWeapon = this.weapons.get(this.currentWeapon);
             currentWeapon?.setVisible(false);
         }
-        
+
         // Show new weapon
         this.currentWeapon = weaponId;
         weapon.setVisible(true);
-        
+
         // Update weapon order index
         const index = this.weaponOrder.indexOf(weaponId);
         if (index !== -1) {
             this.currentWeaponIndex = index;
         }
-        
+
         // Emit weapon switch event
         this.eventSystem.emit('weapon:switched', { weaponId, weapon });
-        
+
         console.log(`Switched to weapon: ${weaponId}`);
     }
 
@@ -123,7 +123,7 @@ export class WeaponManager {
      */
     public fire(): void {
         if (!this.currentWeapon) return;
-        
+
         const weapon = this.weapons.get(this.currentWeapon);
         if (weapon) {
             weapon.fire();
@@ -135,7 +135,7 @@ export class WeaponManager {
      */
     public reload(): void {
         if (!this.currentWeapon) return;
-        
+
         const weapon = this.weapons.get(this.currentWeapon);
         if (weapon) {
             weapon.reload();

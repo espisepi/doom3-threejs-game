@@ -32,7 +32,7 @@ export class TimeManager {
         } else {
             this.deltaTime = 0;
         }
-        
+
         // this.lastTime = performance.now();
     }
 
@@ -108,7 +108,7 @@ export class TimeManager {
         const hours = Math.floor(timeInSeconds / 3600);
         const minutes = Math.floor((timeInSeconds % 3600) / 60);
         const seconds = Math.floor(timeInSeconds % 60);
-        
+
         if (hours > 0) {
             return `${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         } else {
@@ -162,7 +162,7 @@ export class Timer {
     public update(): void {
         if (this.isRunning && !this.isComplete) {
             this.elapsed += this.timeManager.getDeltaTime();
-            
+
             if (this.elapsed >= this.duration) {
                 this.isComplete = true;
                 this.isRunning = false;

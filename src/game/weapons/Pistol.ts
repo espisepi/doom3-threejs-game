@@ -7,7 +7,7 @@ import { BaseWeapon } from './BaseWeapon';
 export class Pistol extends BaseWeapon {
     constructor() {
         super('pistol', 'Pistol');
-        
+
         // Set weapon properties
         this.damage = 15;
         this.range = 50;
@@ -25,7 +25,7 @@ export class Pistol extends BaseWeapon {
         // Create a simple pistol model
         const geometry = new THREE.BoxGeometry(0.3, 0.1, 1.2);
         const material = new THREE.MeshLambertMaterial({ color: 0x444444 });
-        
+
         this.mesh = new THREE.Mesh(geometry, material);
         this.mesh.position.set(0.5, -0.3, -1.5);
         this.mesh.visible = false;

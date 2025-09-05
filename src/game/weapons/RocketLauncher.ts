@@ -7,7 +7,7 @@ import { BaseWeapon } from './BaseWeapon';
 export class RocketLauncher extends BaseWeapon {
     constructor() {
         super('rocket_launcher', 'Rocket Launcher');
-        
+
         // Set weapon properties
         this.damage = 100;
         this.range = 200;
@@ -25,7 +25,7 @@ export class RocketLauncher extends BaseWeapon {
         // Create a simple rocket launcher model
         const geometry = new THREE.BoxGeometry(0.6, 0.25, 2.0);
         const material = new THREE.MeshLambertMaterial({ color: 0x222222 });
-        
+
         this.mesh = new THREE.Mesh(geometry, material);
         this.mesh.position.set(0.8, -0.3, -2.5);
         this.mesh.visible = false;

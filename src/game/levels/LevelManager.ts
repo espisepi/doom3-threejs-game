@@ -11,7 +11,7 @@ export class LevelManager {
     private levels: Map<string, LevelData> = new Map();
     private eventSystem: EventSystem;
     // private loadingManager: LoadingManager;
-    
+
     // Level settings
     private settings = {
         autoLoad: true,
@@ -29,10 +29,10 @@ export class LevelManager {
      */
     public async initialize(): Promise<void> {
         console.log('Initializing level manager...');
-        
+
         // Load level definitions
         await this.loadLevelDefinitions();
-        
+
         console.log('Level manager initialized');
     }
 
@@ -68,22 +68,22 @@ export class LevelManager {
 
         try {
             console.log(`Loading level: ${levelData.name}`);
-            
+
             // Emit level loading start event
             this.eventSystem.emit('level:loading_start', { levelId });
-            
+
             // Load level assets
             await this.loadLevelAssets(levelData);
-            
+
             // Set current level
             this.currentLevel = levelId;
-            
+
             // Emit level loaded event
             this.eventSystem.emit('level:loaded', { levelId, levelData });
-            
+
             console.log(`Level loaded: ${levelData.name}`);
             return true;
-            
+
         } catch (error) {
             console.error(`Failed to load level ${levelId}:`, error);
             this.eventSystem.emit('level:loading_failed', { levelId, error });
@@ -99,7 +99,7 @@ export class LevelManager {
         for (const geometry of levelData.geometry) {
             await this.loadLevelGeometry(geometry);
         }
-        
+
         // Load level lights
         for (const light of levelData.lights) {
             await this.loadLevelLight(light);
@@ -127,15 +127,15 @@ export class LevelManager {
      */
     public async unloadCurrentLevel(): Promise<void> {
         if (!this.currentLevel) return;
-        
+
         console.log(`Unloading level: ${this.currentLevel}`);
-        
+
         // Emit level unloading event
         this.eventSystem.emit('level:unloading', { levelId: this.currentLevel });
-        
+
         // Cleanup level resources
         await this.cleanupLevelResources();
-        
+
         this.currentLevel = null;
     }
 

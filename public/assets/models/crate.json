@@ -20,7 +20,7 @@
     {
       "uuid": "crate-material",
       "type": "MeshLambertMaterial",
-      "color": 0x654321
+      "color": 6631201
     }
   ],
   "object": {
@@ -28,9 +28,21 @@
     "type": "Mesh",
     "geometry": "crate-geometry",
     "material": "crate-material",
-    "position": [0, 0.6, 0],
-    "rotation": [0, 0, 0],
-    "scale": [1, 1, 1],
+    "position": [
+      0,
+      0.6,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
     "castShadow": true,
     "receiveShadow": true
   }

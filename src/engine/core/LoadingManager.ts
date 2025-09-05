@@ -23,7 +23,7 @@ export class LoadingManager {
     private assets: Map<string, any> = new Map();
     private loadingQueue: AssetDefinition[] = [];
     private loadedCount: number = 0;
-    
+
     public onProgress?: (progress: number) => void;
     public onComplete?: () => void;
     public onError?: (error: Error) => void;
@@ -46,12 +46,12 @@ export class LoadingManager {
             try {
                 await this.loadAsset(asset);
                 this.loadedCount++;
-                
+
                 const progress = this.loadedCount / this.loadingQueue.length;
                 this.onProgress?.(progress);
-                
+
                 console.log(`Loaded ${asset.path} (${Math.round(progress * 100)}%)`);
-                
+
             } catch (error) {
                 console.error(`Failed to load ${asset.path}:`, error);
                 this.onError?.(error as Error);
@@ -68,23 +68,23 @@ export class LoadingManager {
      */
     private async loadAsset(asset: AssetDefinition): Promise<any> {
         // const assetName = asset.name || asset.path;
-        
+
         switch (asset.type) {
             case 'texture':
                 return await this.loadTexture(asset.path, asset.options);
-            
+
             case 'model':
                 return await this.loadModel(asset.path, asset.options);
-            
+
             case 'sound':
                 return await this.loadSound(asset.path, asset.options);
-            
+
             case 'shader':
                 return await this.loadShader(asset.path);
-            
+
             case 'json':
                 return await this.loadJSON(asset.path);
-            
+
             default:
                 throw new Error(`Unknown asset type: ${asset.type}`);
         }
@@ -96,7 +96,7 @@ export class LoadingManager {
     private async loadTexture(path: string, options?: any): Promise<THREE.Texture> {
         return new Promise((resolve, reject) => {
             const loader = new THREE.TextureLoader();
-            
+
             loader.load(
                 path,
                 (texture) => {
@@ -108,7 +108,7 @@ export class LoadingManager {
                         if (options.magFilter !== undefined) texture.magFilter = options.magFilter;
                         if (options.generateMipmaps !== undefined) texture.generateMipmaps = options.generateMipmaps;
                     }
-                    
+
                     this.assets.set(path, texture);
                     resolve(texture);
                 },
@@ -127,7 +127,7 @@ export class LoadingManager {
             const geometry = new THREE.BoxGeometry(1, 1, 1);
             const material = new THREE.MeshLambertMaterial({ color: 0x808080 });
             const model = new THREE.Mesh(geometry, material);
-            
+
             // Apply options if provided
             if (options) {
                 if (options.scale !== undefined) {
@@ -140,7 +140,7 @@ export class LoadingManager {
                     model.rotation.set(options.rotation.x, options.rotation.y, options.rotation.z);
                 }
             }
-            
+
             this.assets.set(path, model);
             resolve(model as unknown as THREE.Group);
         });
@@ -153,10 +153,10 @@ export class LoadingManager {
         return new Promise((resolve, reject) => {
             const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
             const request = new XMLHttpRequest();
-            
+
             request.open('GET', path, true);
             request.responseType = 'arraybuffer';
-            
+
             request.onload = () => {
                 audioContext.decodeAudioData(request.response)
                     .then((audioBuffer) => {
@@ -165,7 +165,7 @@ export class LoadingManager {
                     })
                     .catch(reject);
             };
-            
+
             request.onerror = reject;
             request.send();
         });
@@ -177,15 +177,15 @@ export class LoadingManager {
     private async loadShader(path: string): Promise<string> {
         return new Promise((resolve, reject) => {
             const request = new XMLHttpRequest();
-            
+
             request.open('GET', path, true);
             request.responseType = 'text';
-            
+
             request.onload = () => {
                 this.assets.set(path, request.responseText);
                 resolve(request.responseText);
             };
-            
+
             request.onerror = reject;
             request.send();
         });
@@ -197,15 +197,15 @@ export class LoadingManager {
     private async loadJSON(path: string): Promise<any> {
         return new Promise((resolve, reject) => {
             const request = new XMLHttpRequest();
-            
+
             request.open('GET', path, true);
             request.responseType = 'json';
-            
+
             request.onload = () => {
                 this.assets.set(path, request.response);
                 resolve(request.response);
             };
-            
+
             request.onerror = reject;
             request.send();
         });

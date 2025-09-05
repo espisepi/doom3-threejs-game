@@ -18,7 +18,7 @@
     {
       "uuid": "enemy-material",
       "type": "MeshLambertMaterial",
-      "color": 0xff4444,
+      "color": 16730180,
       "transparent": true,
       "opacity": 0.9
     }
@@ -28,9 +28,21 @@
     "type": "Mesh",
     "geometry": "enemy-geometry",
     "material": "enemy-material",
-    "position": [0, 0.8, 0],
-    "rotation": [0, 0, 0],
-    "scale": [1, 1, 1],
+    "position": [
+      0,
+      0.8,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
     "castShadow": true,
     "receiveShadow": true
   }

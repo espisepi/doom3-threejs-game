@@ -7,7 +7,7 @@ import * as THREE from 'three';
 export class PostProcessing {
     // private composer: any = null; // Would use EffectComposer from three/examples
     private renderTarget: THREE.WebGLRenderTarget | null = null;
-    
+
     // Post-processing effects
     private effects = {
         bloom: false,
@@ -30,14 +30,14 @@ export class PostProcessing {
         chromaticAberrationIntensity: 0.01
     };
 
-    constructor() {}
+    constructor() { }
 
     /**
      * Initialize post-processing system
      */
     public async initialize(): Promise<void> {
         console.log('Initializing post-processing system...');
-        
+
         // Create render target
         this.renderTarget = new THREE.WebGLRenderTarget(
             window.innerWidth,
@@ -48,7 +48,7 @@ export class PostProcessing {
                 format: THREE.RGBAFormat
             }
         );
-        
+
         console.log('Post-processing system initialized');
     }
 

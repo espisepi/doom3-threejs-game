@@ -7,7 +7,7 @@ export class HUD {
     // private crosshairVisible: boolean = true;
     // private fpsVisible: boolean = false;
     private debugInfoVisible: boolean = false;
-    
+
     // HUD elements
     private healthBar: HTMLElement | null = null;
     private armorBar: HTMLElement | null = null;
@@ -18,7 +18,7 @@ export class HUD {
     private debugInfo: HTMLElement | null = null;
     private messageDisplay: HTMLElement | null = null;
     private damageIndicator: HTMLElement | null = null;
-    
+
     // HUD data
     private currentHealth: number = 100;
     private maxHealth: number = 100;
@@ -31,20 +31,20 @@ export class HUD {
     private currentLevel: string = 'Unknown';
     private currentTime: number = 0;
 
-    constructor() {}
+    constructor() { }
 
     /**
      * Initialize the HUD
      */
     public async initialize(): Promise<void> {
         console.log('Initializing HUD...');
-        
+
         // Create HUD elements
         this.createHUDElements();
-        
+
         // Setup event listeners
         this.setupEventListeners();
-        
+
         console.log('HUD initialized');
     }
 
@@ -71,31 +71,31 @@ export class HUD {
             `;
             document.body.appendChild(hudContainer);
         }
-        
+
         // Create health bar
         this.createHealthBar(hudContainer);
-        
+
         // Create armor bar
         this.createArmorBar(hudContainer);
-        
+
         // Create ammo display
         this.createAmmoDisplay(hudContainer);
-        
+
         // Create weapon display
         this.createWeaponDisplay(hudContainer);
-        
+
         // Create crosshair
         this.createCrosshair(hudContainer);
-        
+
         // Create FPS counter
         this.createFPSCounter(hudContainer);
-        
+
         // Create debug info
         this.createDebugInfo(hudContainer);
-        
+
         // Create message display
         this.createMessageDisplay(hudContainer);
-        
+
         // Create damage indicator
         this.createDamageIndicator(hudContainer);
     }
@@ -116,7 +116,7 @@ export class HUD {
             border-radius: 10px;
             overflow: hidden;
         `;
-        
+
         this.healthBar = document.createElement('div');
         this.healthBar.style.cssText = `
             height: 100%;
@@ -124,7 +124,7 @@ export class HUD {
             width: 100%;
             transition: width 0.3s ease;
         `;
-        
+
         const healthLabel = document.createElement('div');
         healthLabel.textContent = 'HEALTH';
         healthLabel.style.cssText = `
@@ -134,7 +134,7 @@ export class HUD {
             font-size: 12px;
             font-weight: bold;
         `;
-        
+
         healthContainer.appendChild(this.healthBar);
         healthContainer.appendChild(healthLabel);
         container.appendChild(healthContainer);
@@ -156,7 +156,7 @@ export class HUD {
             border-radius: 10px;
             overflow: hidden;
         `;
-        
+
         this.armorBar = document.createElement('div');
         this.armorBar.style.cssText = `
             height: 100%;
@@ -164,7 +164,7 @@ export class HUD {
             width: 0%;
             transition: width 0.3s ease;
         `;
-        
+
         const armorLabel = document.createElement('div');
         armorLabel.textContent = 'ARMOR';
         armorLabel.style.cssText = `
@@ -174,7 +174,7 @@ export class HUD {
             font-size: 12px;
             font-weight: bold;
         `;
-        
+
         armorContainer.appendChild(this.armorBar);
         armorContainer.appendChild(armorLabel);
         container.appendChild(armorContainer);
@@ -193,14 +193,14 @@ export class HUD {
             font-weight: bold;
             text-align: right;
         `;
-        
+
         const ammoLabel = document.createElement('div');
         ammoLabel.textContent = 'AMMO';
         ammoLabel.style.cssText = `
             font-size: 12px;
             margin-bottom: 5px;
         `;
-        
+
         this.ammoDisplay.appendChild(ammoLabel);
         container.appendChild(this.ammoDisplay);
     }
@@ -218,14 +218,14 @@ export class HUD {
             font-weight: bold;
             text-align: right;
         `;
-        
+
         const weaponLabel = document.createElement('div');
         weaponLabel.textContent = 'WEAPON';
         weaponLabel.style.cssText = `
             font-size: 12px;
             margin-bottom: 5px;
         `;
-        
+
         this.weaponDisplay.appendChild(weaponLabel);
         container.appendChild(this.weaponDisplay);
     }
@@ -244,7 +244,7 @@ export class HUD {
             height: 20px;
             pointer-events: none;
         `;
-        
+
         // Create crosshair lines
         const horizontalLine = document.createElement('div');
         horizontalLine.style.cssText = `
@@ -257,7 +257,7 @@ export class HUD {
             box-shadow: 0 0 4px rgba(255, 107, 53, 0.8);
             transform: translateY(-50%);
         `;
-        
+
         const verticalLine = document.createElement('div');
         verticalLine.style.cssText = `
             position: absolute;
@@ -269,7 +269,7 @@ export class HUD {
             box-shadow: 0 0 4px rgba(255, 107, 53, 0.8);
             transform: translateX(-50%);
         `;
-        
+
         this.crosshair.appendChild(horizontalLine);
         this.crosshair.appendChild(verticalLine);
         container.appendChild(this.crosshair);
@@ -288,14 +288,14 @@ export class HUD {
             font-weight: bold;
             display: none;
         `;
-        
+
         const fpsLabel = document.createElement('div');
         fpsLabel.textContent = 'FPS';
         fpsLabel.style.cssText = `
             font-size: 10px;
             margin-bottom: 2px;
         `;
-        
+
         this.fpsCounter.appendChild(fpsLabel);
         container.appendChild(this.fpsCounter);
     }
@@ -316,7 +316,7 @@ export class HUD {
             padding: 10px;
             border-radius: 5px;
         `;
-        
+
         container.appendChild(this.debugInfo);
     }
 
@@ -339,7 +339,7 @@ export class HUD {
             border-radius: 10px;
             border: 2px solid #ff6b35;
         `;
-        
+
         container.appendChild(this.messageDisplay);
     }
 
@@ -357,7 +357,7 @@ export class HUD {
             pointer-events: none;
             display: none;
         `;
-        
+
         container.appendChild(this.damageIndicator);
     }
 
@@ -391,10 +391,10 @@ export class HUD {
      */
     private updateHealthBar(): void {
         if (!this.healthBar) return;
-        
+
         const percentage = (this.currentHealth / this.maxHealth) * 100;
         this.healthBar.style.width = `${percentage}%`;
-        
+
         // Change color based on health level
         if (percentage > 60) {
             this.healthBar.style.background = 'linear-gradient(90deg, #44ff44, #66ff66)';
@@ -410,7 +410,7 @@ export class HUD {
      */
     private updateArmorBar(): void {
         if (!this.armorBar) return;
-        
+
         const percentage = (this.currentArmor / this.maxArmor) * 100;
         this.armorBar.style.width = `${percentage}%`;
     }
@@ -420,7 +420,7 @@ export class HUD {
      */
     private updateAmmoDisplay(): void {
         if (!this.ammoDisplay) return;
-        
+
         const ammoText = this.ammoDisplay.querySelector('div:last-child');
         if (ammoText) {
             ammoText.textContent = `${this.currentAmmo} / ${this.maxAmmo}`;
@@ -432,7 +432,7 @@ export class HUD {
      */
     private updateWeaponDisplay(): void {
         if (!this.weaponDisplay) return;
-        
+
         const weaponText = this.weaponDisplay.querySelector('div:last-child');
         if (weaponText) {
             weaponText.textContent = this.currentWeapon.toUpperCase();
@@ -444,7 +444,7 @@ export class HUD {
      */
     private updateFPSCounter(): void {
         if (!this.fpsCounter) return;
-        
+
         const fpsText = this.fpsCounter.querySelector('div:last-child');
         if (fpsText) {
             fpsText.textContent = this.currentFPS.toString();
@@ -456,7 +456,7 @@ export class HUD {
      */
     private updateDebugInfo(): void {
         if (!this.debugInfo) return;
-        
+
         this.debugInfo.innerHTML = `
             <div>Level: ${this.currentLevel}</div>
             <div>Time: ${this.formatTime(this.currentTime)}</div>
@@ -533,10 +533,10 @@ export class HUD {
      */
     public showMessage(message: string, duration: number = 3.0): void {
         if (!this.messageDisplay) return;
-        
+
         this.messageDisplay.textContent = message;
         this.messageDisplay.style.display = 'block';
-        
+
         setTimeout(() => {
             this.messageDisplay!.style.display = 'none';
         }, duration * 1000);
@@ -547,11 +547,11 @@ export class HUD {
      */
     public showDamageIndicator(_direction: number, intensity: number): void {
         if (!this.damageIndicator) return;
-        
+
         // Create red overlay effect
         this.damageIndicator.style.display = 'block';
         this.damageIndicator.style.background = `rgba(255, 0, 0, ${intensity * 0.3})`;
-        
+
         setTimeout(() => {
             this.damageIndicator!.style.display = 'none';
         }, 200);

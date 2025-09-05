@@ -20,7 +20,7 @@
     {
       "uuid": "barrel-material",
       "type": "MeshLambertMaterial",
-      "color": 0x8B0000
+      "color": 9114624
     }
   ],
   "object": {
@@ -28,9 +28,21 @@
     "type": "Mesh",
     "geometry": "barrel-geometry",
     "material": "barrel-material",
-    "position": [0, 0.6, 0],
-    "rotation": [0, 0, 0],
-    "scale": [1, 1, 1],
+    "position": [
+      0,
+      0.6,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
     "castShadow": true,
     "receiveShadow": true
   }

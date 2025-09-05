@@ -16,14 +16,14 @@ export class Enemy extends BaseEntity {
     // private attackRange: number = 3.0;
     private attackCooldown: number = 0;
     private attackDelay: number = 1.0;
-    
+
     // AI state
     private aiState: 'idle' | 'patrol' | 'chase' | 'attack' | 'dead' = 'idle';
     private target: Player | null = null;
     private patrolPoints: THREE.Vector3[] = [];
     private currentPatrolIndex: number = 0;
     private lastKnownPlayerPosition: THREE.Vector3 | null = null;
-    
+
     // Enemy settings
     private settings = {
         detectionRange: 10.0,
@@ -43,7 +43,7 @@ export class Enemy extends BaseEntity {
 
     constructor(id: string, data: any = {}) {
         super(id, data);
-        
+
         // Initialize patrol points if provided
         if (data.patrolPoints) {
             this.patrolPoints = data.patrolPoints.map((p: any) => new THREE.Vector3(p.x, p.y, p.z));
@@ -56,12 +56,12 @@ export class Enemy extends BaseEntity {
     protected async createMesh(): Promise<void> {
         // Create a simple enemy model
         const geometry = new THREE.CapsuleGeometry(0.4, 1.6, 4, 8);
-        const material = new THREE.MeshLambertMaterial({ 
+        const material = new THREE.MeshLambertMaterial({
             color: 0xff4444,
             transparent: true,
             opacity: 0.9
         });
-        
+
         this.mesh = new THREE.Mesh(geometry, material);
         this.mesh.position.copy(this.position);
         this.mesh.rotation.copy(this.rotation);
@@ -73,17 +73,17 @@ export class Enemy extends BaseEntity {
      */
     protected async createPhysicsBody(): Promise<void> {
         if (!this.physics) return;
-        
+
         // Create capsule physics body
         const shape = new CANNON.Cylinder(0.4, 0.4, 1.6, 8);
         this.physicsBody = new CANNON.Body({ mass: 1 });
         this.physicsBody.addShape(shape);
         this.physicsBody.position.set(this.position.x, this.position.y, this.position.z);
-        
+
         // Set physics properties
         this.physicsBody.material = new CANNON.Material('enemy');
         this.physicsBody.fixedRotation = true;
-        
+
         this.physics.addBody(this.id, this.physicsBody, this.mesh!);
     }
 
@@ -95,7 +95,7 @@ export class Enemy extends BaseEntity {
         this.setOnCollision((other, event) => {
             this.handleCollision(other, event);
         });
-        
+
         // Start patrolling if we have patrol points
         if (this.patrolPoints.length > 0) {
             this.aiState = 'patrol';
@@ -107,15 +107,15 @@ export class Enemy extends BaseEntity {
      */
     protected updateEntity(deltaTime: number): void {
         if (this.aiState === 'dead') return;
-        
+
         // Update attack cooldown
         if (this.attackCooldown > 0) {
             this.attackCooldown -= deltaTime;
         }
-        
+
         // Update AI
         this.updateAI(deltaTime);
-        
+
         // Update animation
         this.updateAnimation(deltaTime);
     }
@@ -159,18 +159,18 @@ export class Enemy extends BaseEntity {
             this.aiState = 'idle';
             return;
         }
-        
+
         // Check for player
         if (this.canSeePlayer()) {
             this.aiState = 'chase';
             this.target = this.findPlayer();
             return;
         }
-        
+
         // Move to current patrol point
         const currentTarget = this.patrolPoints[this.currentPatrolIndex];
         const distance = this.position.distanceTo(currentTarget);
-        
+
         if (distance < 0.5) {
             // Reached patrol point, move to next
             this.currentPatrolIndex = (this.currentPatrolIndex + 1) % this.patrolPoints.length;
@@ -188,10 +188,10 @@ export class Enemy extends BaseEntity {
             this.aiState = 'idle';
             return;
         }
-        
+
         const targetPos = this.target.getPosition();
         const distance = this.position.distanceTo(targetPos);
-        
+
         // Check if player is still visible
         if (!this.canSeePlayer()) {
             // Check if we're close enough to last known position
@@ -209,13 +209,13 @@ export class Enemy extends BaseEntity {
             // Update last known position
             this.lastKnownPlayerPosition = targetPos.clone();
         }
-        
+
         // Check if we're in attack range
         if (distance <= this.settings.attackRange) {
             this.aiState = 'attack';
             return;
         }
-        
+
         // Check if player is too far away
         if (distance > this.settings.chaseRange) {
             this.aiState = this.patrolPoints.length > 0 ? 'patrol' : 'idle';
@@ -223,7 +223,7 @@ export class Enemy extends BaseEntity {
             this.lastKnownPlayerPosition = null;
             return;
         }
-        
+
         // Move towards player
         this.moveTowards(targetPos, this.settings.chaseSpeed, deltaTime);
     }
@@ -236,19 +236,19 @@ export class Enemy extends BaseEntity {
             this.aiState = 'idle';
             return;
         }
-        
+
         const targetPos = this.target.getPosition();
         const distance = this.position.distanceTo(targetPos);
-        
+
         // Check if player is still in range
         if (distance > this.settings.attackRange) {
             this.aiState = 'chase';
             return;
         }
-        
+
         // Face the player
         this.faceTarget(targetPos, deltaTime);
-        
+
         // Attack if cooldown is ready
         if (this.attackCooldown <= 0) {
             this.attack();
@@ -261,12 +261,12 @@ export class Enemy extends BaseEntity {
      */
     private moveTowards(target: THREE.Vector3, speed: number, deltaTime: number): void {
         if (!this.physicsBody) return;
-        
+
         const direction = target.clone().sub(this.position).normalize();
         direction.y = 0; // Keep movement on horizontal plane
-        
+
         const movement = direction.multiplyScalar(speed * deltaTime);
-        
+
         this.physicsBody.velocity.x = movement.x;
         this.physicsBody.velocity.z = movement.z;
     }
@@ -277,17 +277,17 @@ export class Enemy extends BaseEntity {
     private faceTarget(target: THREE.Vector3, deltaTime: number): void {
         const direction = target.clone().sub(this.position).normalize();
         const targetRotation = Math.atan2(direction.x, direction.z);
-        
+
         // Smoothly rotate towards target
         const rotationDiff = targetRotation - this.rotation.y;
         const rotationStep = this.settings.rotationSpeed * deltaTime;
-        
+
         if (Math.abs(rotationDiff) > rotationStep) {
             this.rotation.y += Math.sign(rotationDiff) * rotationStep;
         } else {
             this.rotation.y = targetRotation;
         }
-        
+
         // Update mesh rotation
         if (this.mesh) {
             this.mesh.rotation.copy(this.rotation);
@@ -300,23 +300,23 @@ export class Enemy extends BaseEntity {
     private canSeePlayer(): boolean {
         const player = this.findPlayer();
         if (!player) return false;
-        
+
         const playerPos = player.getPosition();
         const distance = this.position.distanceTo(playerPos);
-        
+
         // Check distance
         if (distance > this.settings.detectionRange) return false;
-        
+
         // Check field of view
         const direction = playerPos.clone().sub(this.position).normalize();
         const forward = new THREE.Vector3(0, 0, -1);
         forward.applyEuler(this.rotation);
-        
+
         const angle = Math.acos(direction.dot(forward));
         if (angle > this.settings.fieldOfView / 2) return false;
-        
+
         // TODO: Add line-of-sight check (raycast)
-        
+
         return true;
     }
 
@@ -341,10 +341,10 @@ export class Enemy extends BaseEntity {
      */
     private attack(): void {
         if (!this.target) return;
-        
+
         // Deal damage to player
         this.target.takeDamage(this.damage);
-        
+
         console.log(`Enemy ${this.id} attacked player for ${this.damage} damage`);
     }
 
@@ -367,7 +367,7 @@ export class Enemy extends BaseEntity {
      */
     public takeDamage(amount: number): void {
         this.health -= amount;
-        
+
         if (this.health <= 0) {
             this.die();
         } else {
@@ -385,7 +385,7 @@ export class Enemy extends BaseEntity {
         this.aiState = 'dead';
         this.health = 0;
         this.setActive(false);
-        
+
         console.log(`Enemy ${this.id} died`);
     }
 
@@ -394,10 +394,10 @@ export class Enemy extends BaseEntity {
      */
     private updateAnimation(deltaTime: number): void {
         this.animationTime += deltaTime;
-        
+
         // Simple bobbing animation
         this.bobOffset = Math.sin(this.animationTime * 4) * 0.1;
-        
+
         if (this.mesh) {
             this.mesh.position.y = this.position.y + this.bobOffset;
         }

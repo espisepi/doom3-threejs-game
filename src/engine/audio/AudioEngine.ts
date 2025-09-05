@@ -10,7 +10,7 @@ export class AudioEngine {
     private sounds: Map<string, THREE.Audio> = new Map();
     private music: Map<string, THREE.Audio> = new Map();
     private audioLoader: THREE.AudioLoader;
-    
+
     // Audio settings
     private settings = {
         masterVolume: 1.0,
@@ -40,16 +40,16 @@ export class AudioEngine {
      */
     public async initialize(): Promise<void> {
         console.log('Initializing audio engine...');
-        
+
         // Setup audio context
         await this.setupAudioContext();
-        
+
         // Setup audio listener
         this.setupAudioListener();
-        
+
         // Load default sounds
         await this.loadDefaultSounds();
-        
+
         console.log('Audio engine initialized');
     }
 
@@ -61,7 +61,7 @@ export class AudioEngine {
         if (this.audioContext.state === 'suspended') {
             await this.audioContext.resume();
         }
-        
+
         // Set audio context settings
         this.audioContext.destination.channelCount = 2;
         this.audioContext.destination.channelCountMode = 'explicit';
@@ -73,7 +73,7 @@ export class AudioEngine {
     private setupAudioListener(): void {
         // Configure listener settings
         this.listener.setMasterVolume(this.settings.masterVolume);
-        
+
         // Set distance model (these properties don't exist in Web Audio API)
         // this.listener.context.listener.dopplerFactor = this.settings.dopplerFactor;
         // this.listener.context.listener.speedOfSound = this.settings.speedOfSound;
@@ -99,7 +99,7 @@ export class AudioEngine {
                     const sound = new THREE.Audio(this.listener);
                     sound.setBuffer(audioBuffer);
                     sound.setVolume(this.settings.sfxVolume);
-                    
+
                     this.sounds.set(name, sound);
                     resolve(sound);
                 },
@@ -121,7 +121,7 @@ export class AudioEngine {
                     music.setBuffer(audioBuffer);
                     music.setVolume(this.settings.musicVolume);
                     music.setLoop(true);
-                    
+
                     this.music.set(name, music);
                     resolve(music);
                 },
@@ -136,7 +136,7 @@ export class AudioEngine {
      */
     public createPositionalAudio(name: string, url: string): THREE.PositionalAudio {
         const audio = new THREE.PositionalAudio(this.listener);
-        
+
         this.audioLoader.load(url, (audioBuffer) => {
             audio.setBuffer(audioBuffer);
             audio.setVolume(this.settings.sfxVolume);
@@ -145,7 +145,7 @@ export class AudioEngine {
             audio.setRolloffFactor(this.settings.rolloffFactor);
             audio.setDistanceModel(this.settings.distanceModel);
         });
-        
+
         this.audioSources.set(name, audio);
         return audio;
     }
@@ -241,19 +241,19 @@ export class AudioEngine {
     private fadeIn(audio: THREE.Audio, targetVolume: number, duration: number): void {
         const startTime = performance.now();
         const startVolume = audio.getVolume();
-        
+
         const fade = () => {
             const elapsed = performance.now() - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            
+
             const volume = startVolume + (targetVolume - startVolume) * progress;
             audio.setVolume(volume);
-            
+
             if (progress < 1) {
                 requestAnimationFrame(fade);
             }
         };
-        
+
         fade();
     }
 
@@ -263,21 +263,21 @@ export class AudioEngine {
     private fadeOut(audio: THREE.Audio, duration: number, onComplete?: () => void): void {
         const startTime = performance.now();
         const startVolume = audio.getVolume();
-        
+
         const fade = () => {
             const elapsed = performance.now() - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            
+
             const volume = startVolume * (1 - progress);
             audio.setVolume(volume);
-            
+
             if (progress < 1) {
                 requestAnimationFrame(fade);
             } else {
                 onComplete?.();
             }
         };
-        
+
         fade();
     }
 
@@ -342,7 +342,7 @@ export class AudioEngine {
      */
     public setSettings(settings: Partial<typeof this.settings>): void {
         Object.assign(this.settings, settings);
-        
+
         // Update listener settings
         this.listener.setMasterVolume(this.settings.masterVolume);
         // this.listener.context.listener.dopplerFactor = this.settings.dopplerFactor;
@@ -370,7 +370,7 @@ export class AudioEngine {
         this.music.clear();
         this.audioSources.clear();
         this.musicSources.clear();
-        
+
         if (this.audioContext.state !== 'closed') {
             this.audioContext.close();
         }

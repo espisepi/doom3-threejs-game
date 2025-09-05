@@ -13,7 +13,7 @@ export class Prop extends BaseEntity {
     private isInteractive: boolean = false;
     private isDestructible: boolean = false;
     private health: number = 1;
-    
+
     // Prop settings
     private settings = {
         friction: 0.8,
@@ -24,7 +24,7 @@ export class Prop extends BaseEntity {
 
     constructor(id: string, data: any = {}) {
         super(id, data);
-        
+
         // Initialize prop properties from data
         this.propType = data.propType || 'static';
         this.mass = data.mass || 0;
@@ -40,7 +40,7 @@ export class Prop extends BaseEntity {
         // Create different mesh types based on prop type
         let geometry: THREE.BufferGeometry;
         let material: THREE.Material;
-        
+
         switch (this.propType) {
             case 'box':
                 geometry = new THREE.BoxGeometry(1, 1, 1);
@@ -66,12 +66,12 @@ export class Prop extends BaseEntity {
                 geometry = new THREE.BoxGeometry(1, 1, 1);
                 material = new THREE.MeshLambertMaterial({ color: 0x808080 }); // Gray
         }
-        
+
         this.mesh = new THREE.Mesh(geometry, material);
         this.mesh.position.copy(this.position);
         this.mesh.rotation.copy(this.rotation);
         this.mesh.scale.copy(this.scale);
-        
+
         // Set shadow properties
         if (this.mass > 0) {
             this.mesh.castShadow = true;
@@ -84,9 +84,9 @@ export class Prop extends BaseEntity {
      */
     protected async createPhysicsBody(): Promise<void> {
         if (!this.physics) return;
-        
+
         let shape: CANNON.Shape;
-        
+
         // Create physics shape based on prop type
         switch (this.propType) {
             case 'box':
@@ -105,7 +105,7 @@ export class Prop extends BaseEntity {
             default:
                 shape = new CANNON.Box(new CANNON.Vec3(0.5, 0.5, 0.5));
         }
-        
+
         // Scale the shape
         if (this.scale.x !== 1 || this.scale.y !== 1 || this.scale.z !== 1) {
             // Apply scale to shape (simplified)
@@ -116,18 +116,18 @@ export class Prop extends BaseEntity {
             ));
             shape = scaledShape;
         }
-        
+
         this.physicsBody = new CANNON.Body({ mass: this.mass });
         this.physicsBody.addShape(shape);
         this.physicsBody.position.set(this.position.x, this.position.y, this.position.z);
-        
+
         // Set physics properties
         this.physicsBody.material = new CANNON.Material('prop');
         this.physicsBody.material.friction = this.settings.friction;
         this.physicsBody.material.restitution = this.settings.restitution;
         this.physicsBody.linearDamping = this.settings.linearDamping;
         this.physicsBody.angularDamping = this.settings.angularDamping;
-        
+
         this.physics.addBody(this.id, this.physicsBody, this.mesh!);
     }
 
@@ -202,7 +202,7 @@ export class Prop extends BaseEntity {
             // Apply some force to the prop
             const direction = this.position.clone().sub(enemy.getPosition()).normalize();
             const force = direction.multiplyScalar(100);
-            
+
             if (this.physicsBody) {
                 this.physicsBody.applyForce(new CANNON.Vec3(force.x, force.y, force.z));
             }
@@ -222,9 +222,9 @@ export class Prop extends BaseEntity {
      */
     public takeDamage(amount: number): void {
         if (!this.isDestructible) return;
-        
+
         this.health -= amount;
-        
+
         if (this.health <= 0) {
             this.destroy();
         }
@@ -236,7 +236,7 @@ export class Prop extends BaseEntity {
     private destroy(): void {
         console.log(`Prop ${this.id} destroyed`);
         this.setActive(false);
-        
+
         // TODO: Add destruction effects (particles, sound, etc.)
     }
 
@@ -245,9 +245,9 @@ export class Prop extends BaseEntity {
      */
     public applyForce(force: THREE.Vector3, point?: THREE.Vector3): void {
         if (!this.physicsBody || this.mass === 0) return;
-        
+
         const cannonForce = new CANNON.Vec3(force.x, force.y, force.z);
-        
+
         if (point) {
             const cannonPoint = new CANNON.Vec3(point.x, point.y, point.z);
             this.physicsBody.applyForce(cannonForce, cannonPoint);
@@ -261,9 +261,9 @@ export class Prop extends BaseEntity {
      */
     public applyImpulse(impulse: THREE.Vector3, point?: THREE.Vector3): void {
         if (!this.physicsBody || this.mass === 0) return;
-        
+
         const cannonImpulse = new CANNON.Vec3(impulse.x, impulse.y, impulse.z);
-        
+
         if (point) {
             const cannonPoint = new CANNON.Vec3(point.x, point.y, point.z);
             this.physicsBody.applyImpulse(cannonImpulse, cannonPoint);
@@ -351,7 +351,7 @@ export class Prop extends BaseEntity {
      */
     public setSettings(settings: Partial<typeof this.settings>): void {
         Object.assign(this.settings, settings);
-        
+
         // Update physics properties
         if (this.physicsBody) {
             if (this.physicsBody.material) {
